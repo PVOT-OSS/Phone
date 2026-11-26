@@ -5,14 +5,18 @@
   -->
 <!-- Only in the system build, installed as a privileged app in the PVOT ROM. Every permission here
      is signature or privileged; the ROM grants them through privapp/privapp-permissions-org.prauga.phone.xml. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="ProtectedPermissions">
 
     <uses-permission android:name="android.permission.ALLOW_ANY_CODEC_FOR_PLAYBACK" />
     <!-- Lets the Wi-Fi visual voicemail client use the carrier's restricted network. -->
     <uses-permission android:name="android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS" />
     <uses-permission android:name="android.permission.CONTROL_INCALL_EXPERIENCE" />
     <uses-permission android:name="android.permission.GET_ACCOUNTS_PRIVILEGED" />
-    <uses-permission android:name="android.permission.MODIFY_PHONE_STATE" />
+    <uses-permission
+        android:name="android.permission.MODIFY_PHONE_STATE"
+        tools:ignore="PermissionImpliesUnsupportedChromeOsHardware" />
     <!-- Device identifiers for the *#06# code. -->
     <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
     <!-- Starts the in-call screen without the delay after the user presses home. -->
