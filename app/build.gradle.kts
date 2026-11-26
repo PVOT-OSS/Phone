@@ -6,8 +6,8 @@
 import java.util.Properties
 
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.pvot.android.application)
+    alias(libs.plugins.pvot.android.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.protobuf)
     alias(libs.plugins.roborazzi)
@@ -31,21 +31,14 @@ val releaseSigning: Map<String, String>? = run {
     )
 }
 
-val versionMajor = 1
-val versionMinor = 0
-val versionPatch = 2
-
 android {
     namespace = "org.prauga.phone.dialer"
-    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "org.prauga.phone"
-        minSdk = 34
         targetSdk = 37
-        versionCode = versionMajor * 10000 + versionMinor * 100 + versionPatch
-        versionName = "$versionMajor.$versionMinor.$versionPatch"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = rootProject.extra["versionCode"] as Int
+        versionName = rootProject.extra["versionName"] as String
     }
 
     flavorDimensions += "distribution"
@@ -54,11 +47,6 @@ android {
         create("user") { dimension = "distribution" }
         // Built into the PVOT ROM as a privileged app: call recording and system settings.
         create("system") { dimension = "distribution" }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
     }
 
     signingConfigs {
@@ -87,10 +75,7 @@ android {
         }
     }
 
-    buildFeatures {
-        buildConfig = true
-        compose = true
-    }
+    buildFeatures { buildConfig = true }
 
     packaging {
         resources {
@@ -99,11 +84,6 @@ android {
             // them.
             excludes += "org/prauga/**/*.proto"
         }
-    }
-
-    lint {
-        baseline = file("lint-baseline.xml")
-        warning += "MissingTranslation"
     }
 
     testOptions {
@@ -115,11 +95,6 @@ android {
                 it.jvmArgs("--add-opens=java.base/jdk.internal.access=ALL-UNNAMED")
             }
         }
-    }
-
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false
     }
 }
 
@@ -183,8 +158,6 @@ protobuf {
 }
 
 dependencies {
-    implementation(platform(libs.androidx.compose.bom))
-    debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(project(":common"))
     implementation(project(":telephony"))
     implementation(project(":ui"))
@@ -218,7 +191,6 @@ dependencies {
     implementation(libs.pvot.design.system)
     compileOnly(libs.auto.value.annotations)
 
-    testImplementation(libs.junit)
     testImplementation(libs.truth)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)

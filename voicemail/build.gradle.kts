@@ -4,29 +4,15 @@
  */
 
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.pvot.android.library)
+    alias(libs.plugins.pvot.android.compose)
     alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "org.prauga.phone.voicemail"
-    compileSdk { version = release(37) { minorApiLevel = 1 } }
     // Resources keep the names the app always gave them.
     resourcePrefix = null
-
-    defaultConfig {
-        // Same as the app: all code may use API 34.
-        minSdk = 34
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
-
-    buildFeatures { compose = true }
 
     testOptions {
         unitTests {
@@ -39,16 +25,9 @@ android {
         }
     }
 
-    lint {
-        baseline = file("lint-baseline.xml")
-        warning += "MissingTranslation"
-    }
 }
 
 dependencies {
-    testImplementation(libs.junit)
-    implementation(platform(libs.androidx.compose.bom))
-    debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.pvot.design.system)
 
     testImplementation(libs.truth)

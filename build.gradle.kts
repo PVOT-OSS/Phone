@@ -10,4 +10,15 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.protobuf) apply false
     alias(libs.plugins.roborazzi) apply false
+    alias(libs.plugins.spotless) apply false
+    alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.pvot.quality.spotless)
+}
+
+extra.apply {
+    val versionMajor = 1
+    val versionMinor = 0
+    val versionPatch = 2
+    set("versionCode", versionMajor * 10000 + versionMinor * 100 + versionPatch)
+    set("versionName", "$versionMajor.$versionMinor.$versionPatch")
 }

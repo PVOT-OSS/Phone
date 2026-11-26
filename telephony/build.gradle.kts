@@ -4,27 +4,15 @@
  */
 
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.pvot.android.library)
     alias(libs.plugins.ksp)
     alias(libs.plugins.protobuf)
 }
 
 android {
     namespace = "org.prauga.phone.telephony"
-    compileSdk { version = release(37) { minorApiLevel = 1 } }
     // Resources keep the names the app always gave them.
     resourcePrefix = null
-
-    defaultConfig {
-        // Same as the app: all code may use API 34.
-        minSdk = 34
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
 
     testOptions {
         unitTests {
@@ -37,11 +25,6 @@ android {
         }
     }
 
-    lint {
-        baseline = file("lint-baseline.xml")
-        warning += "MissingTranslation"
-    }
-
     // Ship the .proto files so modules above can import them.
     sourceSets { getByName("main") { resources.directories.add("src/main/proto") } }
 }
@@ -52,7 +35,6 @@ protobuf {
 }
 
 dependencies {
-    testImplementation(libs.junit)
 
     testImplementation(libs.truth)
     testImplementation(libs.kotlinx.coroutines.test)
