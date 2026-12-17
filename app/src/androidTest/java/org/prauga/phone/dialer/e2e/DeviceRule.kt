@@ -5,7 +5,6 @@
 
 package org.prauga.phone.dialer.e2e
 
-import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import java.io.ByteArrayOutputStream
@@ -13,6 +12,7 @@ import org.junit.Assert.assertFalse
 import org.junit.rules.TestRule
 import org.junit.runner.Description
 import org.junit.runners.model.Statement
+import org.prauga.phone.dialer.common.LogUtil
 import org.prauga.phone.dialer.testing.FakeCarrier
 
 /**
@@ -70,8 +70,8 @@ class DeviceRule : TestRule {
                         .takeIf { it.isNotEmpty() }
                 }
                 .toList()
-        Log.w(TAG, "${description.displayName} failed; the screen showed:")
-        nodes.forEach { Log.w(TAG, "  $it") }
+        LogUtil.w(TAG, "%s failed; the screen showed:", description.displayName)
+        nodes.forEach { LogUtil.w(TAG, "  %s", it) }
     }
 
     private companion object {
