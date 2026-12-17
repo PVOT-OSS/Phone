@@ -65,6 +65,7 @@ class Selection private constructor(val selection: String, val selectionArgs: Ar
     fun buildUpon(): Builder = Builder(this)
 
     /** Helper class to build a selection based on condition upon a column. */
+    @Suppress("FunctionNaming") // `is` and `in` read as the SQL they build, also from Java.
     class Column internal constructor(column: String) {
 
         private val column: String = Assert.isNotNull(column)

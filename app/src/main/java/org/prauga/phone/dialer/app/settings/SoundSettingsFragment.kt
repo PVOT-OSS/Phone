@@ -239,7 +239,7 @@ internal class SoundSettingsModel(private val context: Context) {
                 .getSystemService(CarrierConfigManager::class.java)
                 .config
                 ?.getBoolean(CarrierConfigManager.KEY_HIDE_CARRIER_NETWORK_SETTINGS_BOOL) == true
-        } catch (e: SecurityException) {
+        } catch (expected: SecurityException) {
             // Needs READ_PHONE_STATE; without it, treat the carrier as not hiding its settings.
             false
         }

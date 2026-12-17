@@ -119,7 +119,7 @@ class RttRequestDialogFragment : DialogFragment() {
             return preferredName
         }
 
-        override fun onImageLoadComplete(callId: String?, entry: ContactCacheEntry) {}
+        override fun onImageLoadComplete(callId: String?, entry: ContactCacheEntry) = Unit
     }
 
     companion object {

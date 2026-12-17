@@ -311,7 +311,7 @@ class OldCallDetailsActivity : ComponentActivity() {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 try {
                     startActivity(search)
-                } catch (e: ActivityNotFoundException) {
+                } catch (expected: ActivityNotFoundException) {
                     lifecycleScope.launch {
                         snackbars.showSnackbar(getString(R.string.call_details_look_up_no_app))
                     }
@@ -380,7 +380,7 @@ class OldCallDetailsActivity : ComponentActivity() {
                             .setDataAndType(uri, mime)
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     )
-                } catch (e: ActivityNotFoundException) {
+                } catch (expected: ActivityNotFoundException) {
                     Toast.makeText(
                             this@OldCallDetailsActivity,
                             R.string.call_playback_no_app_found_toast,

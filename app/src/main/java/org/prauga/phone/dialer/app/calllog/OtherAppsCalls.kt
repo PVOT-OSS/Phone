@@ -45,7 +45,7 @@ class OtherAppsCalls(
         try {
             val pm = context.packageManager
             pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (expected: PackageManager.NameNotFoundException) {
             null
         }
 

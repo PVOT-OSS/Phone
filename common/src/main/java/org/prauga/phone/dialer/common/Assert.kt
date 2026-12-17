@@ -66,7 +66,8 @@ object Assert {
 
     @JvmStatic
     @CheckReturnValue
-    fun createIllegalStateFailException(): IllegalStateException = IllegalStateException()
+    fun createIllegalStateFailException(): IllegalStateException =
+        IllegalStateException("Unreachable state")
 
     @JvmStatic
     @CheckReturnValue

@@ -29,7 +29,6 @@ import org.prauga.phone.dialer.telecom.TelecomUtil
 /** Hidden APIs in [android.telephony.TelephonyManager]. */
 object TelephonyManagerCompat {
 
-    // TODO(maxwelb): Use public API for these constants when available
     const val EVENT_HANDOVER_VIDEO_FROM_WIFI_TO_LTE =
         "android.telephony.event.EVENT_HANDOVER_VIDEO_FROM_WIFI_TO_LTE"
     const val EVENT_HANDOVER_VIDEO_FROM_LTE_TO_WIFI =
@@ -45,7 +44,6 @@ object TelephonyManagerCompat {
         "android.telephony.event.EVENT_NOTIFY_INTERNATIONAL_CALL_ON_WFC"
     const val EVENT_CALL_FORWARDED = "android.telephony.event.EVENT_CALL_FORWARDED"
 
-    // TODO(erfanian): a bug Replace with the platform/telecom constant when available.
     /**
      * Indicates that the call being placed originated from a known contact.
      *
@@ -53,7 +51,6 @@ object TelephonyManagerCompat {
      */
     const val USE_ASSISTED_DIALING = "android.telecom.extra.USE_ASSISTED_DIALING"
 
-    // TODO(erfanian): a bug Replace with the platform/telecom API when available.
     /** Additional information relating to the assisted dialing transformation. */
     const val ASSISTED_DIALING_EXTRAS = "android.telecom.extra.ASSISTED_DIALING_EXTRAS"
 
@@ -67,7 +64,7 @@ object TelephonyManagerCompat {
 
     /**
      * Flag specifying whether to show an alert dialog for video call charges. By default this value
-     * is `false`. TODO(a bug): Replace with public API for these constants when available.
+     * is `false`.
      */
     const val CARRIER_CONFIG_KEY_SHOW_VIDEO_CALL_CHARGES_ALERT_DIALOG_BOOL =
         "show_video_call_charges_alert_dialog_bool"
@@ -100,7 +97,7 @@ object TelephonyManagerCompat {
     fun isTtyModeSupported(telecomManager: TelecomManager?): Boolean {
         return try {
             telecomManager != null && telecomManager.isTtySupported
-        } catch (e: SecurityException) {
+        } catch (expected: SecurityException) {
             false
         }
     }
@@ -115,10 +112,7 @@ object TelephonyManagerCompat {
     fun isHearingAidCompatibilitySupported(telephonyManager: TelephonyManager?): Boolean =
         telephonyManager != null && telephonyManager.isHearingAidCompatibilitySupported
 
-    /**
-     * This method uses a new system API to enable or disable visual voicemail. TODO(twyen):
-     * restrict to N MR1, not needed in future SDK.
-     */
+    /** This method uses a new system API to enable or disable visual voicemail. */
     @JvmStatic
     fun setVisualVoicemailEnabled(
         telephonyManager: TelephonyManager?,
