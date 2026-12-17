@@ -178,7 +178,7 @@ fun InCallControls(
                 .testTag(TestTags.INCALL_CAPSULE),
             verticalArrangement = Arrangement.spacedBy(PvotSpacing.L),
         ) {
-            for (row in places.chunked(ColumnsPerRow)) {
+            for (row in places.chunked(COLUMNS_PER_ROW)) {
                 Row(Modifier.fillMaxWidth()) {
                     for (place in row) {
                         Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
@@ -304,8 +304,8 @@ private fun PanelPlace(cell: PanelCell?, onClick: (PanelCell) -> Unit) {
     if (cell != null) latest[cell.id] = cell
     AnimatedVisibility(
         visible = cell != null,
-        enter = fadeIn(CellSpec) + scaleIn(CellSpec, initialScale = CellEnterScale),
-        exit = fadeOut(CellSpec) + scaleOut(CellSpec, targetScale = CellEnterScale),
+        enter = fadeIn(CellSpec) + scaleIn(CellSpec, initialScale = CELL_ENTER_SCALE),
+        exit = fadeOut(CellSpec) + scaleOut(CellSpec, targetScale = CELL_ENTER_SCALE),
     ) {
         val current = shown ?: return@AnimatedVisibility
         // Keyed by the button's id: its state changes in place, another button fades in over it.
@@ -423,7 +423,7 @@ private fun LabelledControl(
             style = MaterialTheme.typography.labelMedium,
             color =
                 MaterialTheme.colorScheme.onSurface.copy(
-                    alpha = if (enabled) 1f else DisabledLabelAlpha
+                    alpha = if (enabled) 1f else DISABLED_LABEL_ALPHA
                 ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -487,12 +487,12 @@ private val ControlIconSize = 28.dp
 
 /** Each column of the panel: a button and its label. */
 private val CellWidth = 88.dp
-private const val ColumnsPerRow = 3
+private const val COLUMNS_PER_ROW = 3
 private const val MORE_CELL = -2
 
 /** How a button comes and goes from its place. */
 private val CellSpec = tween<Float>(PvotDurations.Medium, easing = PvotMotion.Settle)
-private const val CellEnterScale = 0.8f
+private const val CELL_ENTER_SCALE = 0.8f
 
 /** Corner of the panel round the buttons. */
 private val PanelCorner = 32.dp
@@ -508,4 +508,4 @@ private val EndCallWidth = 144.dp
  */
 internal val EndCallBottomGap = PvotSpacing.L + PvotSpacing.S
 
-private const val DisabledLabelAlpha = 0.38f
+private const val DISABLED_LABEL_ALPHA = 0.38f

@@ -10,24 +10,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
 import com.prauga.pvot.designsystem.components.PvotScreenScaffold
 import com.prauga.pvot.designsystem.components.background.PvotPhotoBackground
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
-
-/** What a [PhoneScaffold] draws over the theme background, under the content. */
-sealed interface PhoneBackground {
-    /** Nothing: the plain theme background, with the glass refracting the content under it. */
-    data object Plain : PhoneBackground
-
-    /**
-     * A photo blurred once and dimmed, for a screen about it, such as a call with a contact's
-     * picture.
-     */
-    data class Photo(val blurred: ImageBitmap?) : PhoneBackground
-}
 
 /**
  * The frame of every Phone screen: the background and the content inside one glass backdrop, and

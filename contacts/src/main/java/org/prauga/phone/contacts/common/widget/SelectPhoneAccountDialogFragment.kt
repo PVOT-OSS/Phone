@@ -299,9 +299,9 @@ private fun AccountIcon(icon: Drawable, enabled: Boolean) {
         bitmap = bitmap,
         contentDescription = null,
         modifier = Modifier.size(PvotListRowDefaults.LeadingSize),
-        alpha = if (enabled) 1f else DisabledIconAlpha,
+        alpha = if (enabled) 1f else DISABLED_ICON_ALPHA,
     )
 }
 
 /** The 38% the old list faded a disabled account's icon to. */
-private const val DisabledIconAlpha = 0.38f
+private const val DISABLED_ICON_ALPHA = 0.38f

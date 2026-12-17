@@ -85,39 +85,6 @@ import org.prauga.phone.dialer.ui.PhoneSnackbarHost
 import org.prauga.phone.dialer.ui.TestTags
 import org.prauga.phone.dialer.ui.fullWidthRow
 
-/** What a call history list does when the user acts. */
-interface CallHistoryActions {
-    fun primaryAction(row: CallLogRowUi)
-
-    fun rowAction(row: CallLogRowUi, action: RowAction)
-
-    /** The row was opened; [playNow] when its play button opened it. Marks it as read. */
-    fun opened(row: CallLogRowUi, playNow: Boolean = false)
-
-    /** The open row was closed. */
-    fun closed(row: CallLogRowUi) = Unit
-
-    /** The row was swiped away: hide it, and delete it unless [undoDelete] follows. */
-    fun deleteLater(group: CallLogGroup)
-
-    fun undoDelete(group: CallLogGroup)
-
-    /** Deletes the selected voicemails at once, after the user confirmed. */
-    fun deleteSelected(groups: List<CallLogGroup>) = Unit
-
-    /** Voicemails are being selected, or not any more; [exit] ends the selection. */
-    fun selectionModeChanged(enabled: Boolean, exit: () -> Unit) = Unit
-
-    fun block(row: CallLogRowUi)
-
-    fun unblock(row: CallLogRowUi)
-
-    fun turnOnPermission()
-
-    /** The empty list's action: open the dialpad. */
-    fun emptyAction()
-}
-
 /**
  * A call history list: calls under Today, Yesterday and Older, grouped by caller. Tapping a call
  * calls back and its info button opens the details; a voicemail opens as a card.
@@ -282,7 +249,7 @@ private fun HistoryList(
     // On a wide window a voicemail opens in a pane beside the list instead of inside it.
     val twoPane =
         voicemailPlayback != null &&
-            LocalConfiguration.current.screenWidthDp >= TwoPaneMinWidthDp &&
+            LocalConfiguration.current.screenWidthDp >= TWO_PANE_MIN_WIDTH_DP &&
             groups.isNotEmpty() &&
             groups.all { it.voicemailUri != null }
     val voicemailCard: @Composable (CallLogRowUi, Boolean) -> Unit = { row, expanded ->
@@ -570,7 +537,7 @@ private fun VoicemailPane(
 }
 
 /** How wide a window must be for voicemails to open in a pane beside the list. */
-private const val TwoPaneMinWidthDp = 600
+private const val TWO_PANE_MIN_WIDTH_DP = 600
 
 @Composable
 private fun SelectionBar(
@@ -643,8 +610,8 @@ private fun HistoryRow(
     PvotSwipeRow(
         modifier = Modifier.fullWidthRow(),
         containerColor = MaterialTheme.colorScheme.background,
-        thresholdFraction = SwipeThresholdFraction,
-        dragResistance = SwipeDragResistance,
+        thresholdFraction = SWIPE_THRESHOLD_FRACTION,
+        dragResistance = SWIPE_DRAG_RESISTANCE,
         startAction =
             if (row.canCallBack) {
                 PvotSwipeRowDefaults.action(
@@ -719,8 +686,8 @@ private fun HistoryRow(
 }
 
 // A recents row calls or deletes when swiped, so it takes a firmer, longer swipe than the default.
-private const val SwipeThresholdFraction = 0.45f
-private const val SwipeDragResistance = 0.75f
+private const val SWIPE_THRESHOLD_FRACTION = 0.45f
+private const val SWIPE_DRAG_RESISTANCE = 0.75f
 
 /** A check in place of a selected row's avatar. */
 @Composable

@@ -13,19 +13,6 @@ import org.prauga.phone.dialer.calllogutils.CallbackActionHelper.CallbackAction
 import org.prauga.phone.dialer.phonenumbercache.CallLogQuery
 import org.prauga.phone.dialer.phonenumbercache.ContactInfo
 
-/** One call log row, in [CallLogQuery] column order. */
-internal data class CallRow(
-    val id: Long,
-    val number: String,
-    val date: Long,
-    val type: Int = Calls.INCOMING_TYPE,
-    val isRead: Int = 1,
-    val features: Int = 0,
-    val duration: Long = 30,
-    val presentation: Int = Calls.PRESENTATION_ALLOWED,
-    val name: String? = null,
-)
-
 internal fun callLogCursor(vararg rows: CallRow) =
     MatrixCursor(CallLogQuery.getProjection()).apply {
         for (row in rows) {

@@ -26,18 +26,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.prauga.pvot.designsystem.components.button.PvotIconButton
 import com.prauga.pvot.designsystem.components.button.PvotIconButtonDefaults
 import com.prauga.pvot.designsystem.navigation.LocalPvotNavBarSizes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import org.prauga.phone.ui.R
-
-/** Sizes shared by the main tabs' headers, so every tab's title and options button line up. */
-object TabHeaderDefaults {
-    /** Height of the header row. */
-    val Height: Dp = 64.dp
-}
 
 /**
  * A main tab's title with an options button at its end that opens the app menu. The title starts at

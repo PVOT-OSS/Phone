@@ -235,8 +235,8 @@ private fun PickupControls(state: AnswerUiState, actions: AnswerActions, modifie
             .background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
-                    ScrimTop to scrim.copy(alpha = ScrimAlpha),
-                    1f to scrim.copy(alpha = ScrimAlpha),
+                    SCRIM_TOP to scrim.copy(alpha = SCRIM_ALPHA),
+                    1f to scrim.copy(alpha = SCRIM_ALPHA),
                 )
             )
             .padding(top = ScrimFade)
@@ -339,10 +339,10 @@ private fun pulseScale(): Float {
         rememberInfiniteTransition(label = "answerPulse")
             .animateFloat(
                 initialValue = 1f,
-                targetValue = PulseScale,
+                targetValue = PULSE_SCALE,
                 animationSpec =
                     infiniteRepeatable(
-                        tween(PulseMillis, easing = PvotMotion.Settle),
+                        tween(PULSE_MILLIS, easing = PvotMotion.Settle),
                         RepeatMode.Reverse,
                     ),
                 label = "pulse",
@@ -365,7 +365,7 @@ private fun SwipeToAnswer(
     val density = LocalDensity.current
     val haptics = LocalHapticFeedback.current
     val travel = with(density) { SwipeTravel.toPx() }
-    val threshold = travel * ThresholdFraction
+    val threshold = travel * THRESHOLD_FRACTION
     val flingVelocity = with(density) { FlingVelocity.toPx() }
     val falsingThreshold = with(density) { FalsingThreshold.toPx() }
     // Whether this touch has moved far enough to count as a hand rather than a pocket.
@@ -521,7 +521,7 @@ private fun SwipeToAnswer(
                             )
                         }
                         .graphicsLayer {
-                            val grow = 1f + PuckGrowth * maxOf(toAnswer, toDecline)
+                            val grow = 1f + PUCK_GROWTH * maxOf(toAnswer, toDecline)
                             scaleX = grow
                             scaleY = grow
                         }
@@ -586,13 +586,13 @@ private fun TrackEnd(
     Icon(
         painter = painterResource(icon),
         contentDescription = null,
-        tint = color.copy(alpha = TrackEndAlpha + (1f - TrackEndAlpha) * reach),
+        tint = color.copy(alpha = TRACK_END_ALPHA + (1f - TRACK_END_ALPHA) * reach),
         modifier =
             modifier
                 .padding(vertical = (SwipeTravel - TrackEndSize) / 2)
                 .size(TrackEndSize)
                 .graphicsLayer {
-                    val grow = 1f + TrackEndGrowth * reach
+                    val grow = 1f + TRACK_END_GROWTH * reach
                     scaleX = grow
                     scaleY = grow
                 },
@@ -679,30 +679,30 @@ private val ChipRowHeight = 48.dp
 private val ScrimFade = 48.dp
 
 /** Where, down the controls, the scrim reaches its full depth, and how deep that is. */
-private const val ScrimTop = 0.4f
-private const val ScrimAlpha = 0.6f
+private const val SCRIM_TOP = 0.4f
+private const val SCRIM_ALPHA = 0.6f
 
 /** How far the Answer button grows on each breath, and how long one takes. */
-private const val PulseScale = 1.06f
-private const val PulseMillis = 1200
+private const val PULSE_SCALE = 1.06f
+private const val PULSE_MILLIS = 1200
 
 /**
- * How far the button can go each way in its track; it does its action past [ThresholdFraction] of
+ * How far the button can go each way in its track; it does its action past [THRESHOLD_FRACTION] of
  * it.
  */
 private val SwipeTravel = 96.dp
-private const val ThresholdFraction = 0.75f
+private const val THRESHOLD_FRACTION = 0.75f
 
 /** How much the button grows as it reaches an end. */
-private const val PuckGrowth = 0.08f
+private const val PUCK_GROWTH = 0.08f
 
 /** The track is a little wider than the button. */
 private val TrackWidth = PuckSize + PvotSpacing.M
 
 /** The icons at the track's ends: faint until the button comes close. */
 private val TrackEndSize = 28.dp
-private const val TrackEndAlpha = 0.45f
-private const val TrackEndGrowth = 0.2f
+private const val TRACK_END_ALPHA = 0.45f
+private const val TRACK_END_GROWTH = 0.2f
 
 /** How far a touch must move before it can answer or decline, so a pocket can't. */
 private val FalsingThreshold = 40.dp

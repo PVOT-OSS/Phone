@@ -42,15 +42,6 @@ import org.prauga.phone.dialer.ui.TestTags
 import org.prauga.phone.dialer.ui.fullWidthRow
 import org.prauga.phone.dialer.ui.navBarClearance
 
-/** What the contacts tab does when the user taps something. */
-interface ContactsActions {
-    fun onContactClick(contact: ContactEntry)
-
-    fun onAddContact()
-
-    fun onTurnOnPermission()
-}
-
 /**
  * The contacts tab: every contact under sticky index letters, with a fast scroller, after an
  * optional "Create new contact" row.

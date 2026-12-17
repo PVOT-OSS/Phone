@@ -124,7 +124,7 @@ fun SearchScreen(
             if (needsPermission) {
                 // At the top, like the quick dial's prompt: on the dialpad the keypad covers the
                 // middle. The typed number's actions still follow.
-                item(key = PermissionPromptKey) {
+                item(key = PERMISSION_PROMPT_KEY) {
                     PvotEmptyContent(
                         message = stringResource(R.string.new_permission_no_search),
                         modifier = Modifier.fillMaxWidth().padding(PvotSpacing.L),
@@ -317,4 +317,4 @@ object SearchScreenHost {
 }
 
 /** Key of the contacts permission prompt above the results. */
-private const val PermissionPromptKey = "permission_prompt"
+private const val PERMISSION_PROMPT_KEY = "permission_prompt"

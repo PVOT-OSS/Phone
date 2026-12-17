@@ -90,31 +90,6 @@ import org.prauga.phone.dialer.ui.ContactAvatar
 import org.prauga.phone.dialer.ui.TabHeader
 import org.prauga.phone.dialer.ui.TestTags
 
-/** What the favorites tab does when the user acts. */
-interface SpeedDialActions {
-    /** Calls [channel]; [fromChooser] when the user picked it in the number chooser. */
-    fun call(channel: Channel, fromChooser: Boolean = false)
-
-    fun message(number: String)
-
-    fun openContact(item: SpeedDialUiItem)
-
-    fun addFavorite()
-
-    fun star(item: SpeedDialUiItem)
-
-    fun remove(item: SpeedDialUiItem)
-
-    fun move(from: Int, to: Int)
-
-    fun setDefaultChannel(item: SpeedDialUiItem, channel: Channel)
-
-    fun turnOnPermission()
-
-    /** Opens the app menu, from the avatar beside the quick dial title. */
-    fun openAppMenu()
-}
-
 private val FavoriteAvatarSize = 72.dp
 private val SuggestionAvatarSize = 56.dp
 /** As wide as a favorite's avatar, so the tiles' edges line up with the margins. */

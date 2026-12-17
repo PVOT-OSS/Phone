@@ -207,7 +207,7 @@ private fun ParticipantRow(
                 .toString()
         }
     val onHold = stringResource(R.string.notification_on_hold)
-    val dim = if (participant.onHold) Modifier.alpha(DimmedAlpha) else Modifier
+    val dim = if (participant.onHold) Modifier.alpha(DIMMED_ALPHA) else Modifier
     PvotListRow(
         title = {
             Text(
@@ -268,4 +268,4 @@ private fun ParticipantRow(
 }
 
 /** How faint a participant on hold looks. */
-private const val DimmedAlpha = 0.38f
+private const val DIMMED_ALPHA = 0.38f

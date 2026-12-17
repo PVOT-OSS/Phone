@@ -39,9 +39,6 @@ import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import org.prauga.phone.dialer.ui.TestTags
 
-/** One choice in a [ChoiceRow]: the value stored for it and the label shown. */
-data class Choice<T>(val value: T, val label: String)
-
 /**
  * A setting with one value out of a few, replacing a ListPreference. The row shows the current
  * choice; tapping it opens a dialog listing every choice, the current one selected. Picking one

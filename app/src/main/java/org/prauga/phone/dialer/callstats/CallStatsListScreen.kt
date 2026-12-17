@@ -53,23 +53,6 @@ import org.prauga.phone.dialer.ui.QuickContactAvatar
 import org.prauga.phone.dialer.ui.TestTags
 import org.prauga.phone.dialer.ui.fullWidthRow
 
-/** What the statistics do when the user acts. */
-interface CallStatsActions {
-    fun open(entry: CallStatsEntry, total: CallStatsDetails)
-
-    fun copyNumber(number: String)
-
-    fun editBeforeCall(number: String)
-
-    fun pickRange()
-
-    fun clearRange()
-
-    fun sortByDuration(byDuration: Boolean)
-
-    fun turnOnPermission()
-}
-
 /**
  * Call statistics: each number with its share of the calls, sorted by duration or count, for an
  * optional time range.

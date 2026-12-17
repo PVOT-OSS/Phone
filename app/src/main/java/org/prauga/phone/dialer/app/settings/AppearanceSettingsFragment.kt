@@ -135,7 +135,7 @@ fun AppearanceSettingsList() {
 }
 
 /** How much of the preview's width its card takes. */
-private const val PreviewCardWidthFraction = 0.7f
+private const val PREVIEW_CARD_WIDTH_FRACTION = 0.7f
 
 /** A small piece of the floating layer, so the slider has something to show. */
 @Composable
@@ -149,7 +149,8 @@ private fun GlassPreview() {
     ) {
         // Glass sits over the content that scrolls under it, so the preview's card sits over rows.
         PreviewRows(Modifier.fillMaxWidth().pvotGlassBackdrop(backdrop))
-        val cardModifier = Modifier.align(Alignment.Center).fillMaxWidth(PreviewCardWidthFraction)
+        val cardModifier =
+            Modifier.align(Alignment.Center).fillMaxWidth(PREVIEW_CARD_WIDTH_FRACTION)
         // Both cards pad their text the same and share a corner, so the text holds still when the
         // glass is switched on or off.
         if (intensity > PvotGlassDefaults.SolidIntensity) {
@@ -193,12 +194,12 @@ private fun PreviewRows(modifier: Modifier) {
                     verticalArrangement = Arrangement.spacedBy(PvotSpacing.XS),
                 ) {
                     Box(
-                        Modifier.fillMaxWidth(PreviewTitleFraction)
+                        Modifier.fillMaxWidth(PREVIEW_TITLE_FRACTION)
                             .height(PvotSpacing.M)
                             .background(line, PvotShapes.Pill)
                     )
                     Box(
-                        Modifier.fillMaxWidth(PreviewSubtitleFraction)
+                        Modifier.fillMaxWidth(PREVIEW_SUBTITLE_FRACTION)
                             .height(PvotSpacing.S)
                             .background(line, PvotShapes.Pill)
                     )
@@ -211,8 +212,8 @@ private fun PreviewRows(modifier: Modifier) {
 /** Initials of the preview's stand-in rows; not shown as text. */
 private val PreviewRowNames = listOf("A", "M", "S")
 
-private const val PreviewTitleFraction = 0.6f
-private const val PreviewSubtitleFraction = 0.4f
+private const val PREVIEW_TITLE_FRACTION = 0.6f
+private const val PREVIEW_SUBTITLE_FRACTION = 0.4f
 
 @Composable
 private fun PreviewText(label: String) {
