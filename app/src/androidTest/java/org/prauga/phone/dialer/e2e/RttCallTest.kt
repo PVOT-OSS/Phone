@@ -170,8 +170,9 @@ class RttCallTest {
         return InCall.waitForState(DialerCallState.ACTIVE) to far
     }
 
-    private fun waitForRtt(call: DialerCall) =
-        CallTests.waitFor { if (InCall.onMain { call.isActiveRttCall }) true else null }
+    private fun waitForRtt(call: DialerCall) = CallTests.waitFor {
+        if (InCall.onMain { call.isActiveRttCall }) true else null
+    }
 
     /**
      * The view with [id], or, for a Compose button, the one labelled with the string of that name.
@@ -183,8 +184,7 @@ class RttCallTest {
                 .takeIf { it != 0 }
                 ?.let(context::getString)
         val selector =
-            if (label != null) By.text(label)
-            else By.res(Pattern.compile("(.*:id/)?$id"))
+            if (label != null) By.text(label) else By.res(Pattern.compile("(.*:id/)?$id"))
         return checkNotNull(
             deviceRule.device.wait(Until.findObject(selector), CallTests.TIMEOUT_MILLIS)
         ) {

@@ -65,10 +65,9 @@ class AccountSelectionActivity : ComponentActivity() {
         }
         val initiationType = CallInitiationType.Type.entries[intent.getIntExtra(EXTRA_TYPE, 0)]
         val telecom = getSystemService(TelecomManager::class.java)
-        val accounts =
-            handles.mapNotNull { handle ->
-                TelecomUtil.getPhoneAccount(this, handle)?.let { CallingAccount.of(this, it) }
-            }
+        val accounts = handles.mapNotNull { handle ->
+            TelecomUtil.getPhoneAccount(this, handle)?.let { CallingAccount.of(this, it) }
+        }
 
         setPvotContent {
             // Not filled: the window is see-through, and the sheet draws its own scrim over the app

@@ -49,13 +49,12 @@ class AssistedDialingTest {
         assumeTrue("no network country", networkCountry.isNotEmpty() && networkCountry != "US")
 
     @After
-    fun restorePreferences() =
-        prefs.edit {
-            remove(toggleKey)
-            remove(countryKey)
-            (saved[toggleKey] as? Boolean)?.let { putBoolean(toggleKey, it) }
-            (saved[countryKey] as? String)?.let { putString(countryKey, it) }
-        }
+    fun restorePreferences() = prefs.edit {
+        remove(toggleKey)
+        remove(countryKey)
+        (saved[toggleKey] as? Boolean)?.let { putBoolean(toggleKey, it) }
+        (saved[countryKey] as? String)?.let { putString(countryKey, it) }
+    }
 
     @Test
     fun homeNumberGetsTheHomeCountryCodeWhereverThePhoneIs() {
@@ -98,11 +97,10 @@ class AssistedDialingTest {
         assertEquals("6502530000", dialledAs("6502530000"))
     }
 
-    private fun setHome(country: String, enabled: Boolean = true) =
-        prefs.edit {
-            putBoolean(toggleKey, enabled)
-            putString(countryKey, country)
-        }
+    private fun setHome(country: String, enabled: Boolean = true) = prefs.edit {
+        putBoolean(toggleKey, enabled)
+        putString(countryKey, country)
+    }
 
     /** Dials [number] the way the app's own screens do and returns what reached the network. */
     private fun dialledAs(number: String): String {

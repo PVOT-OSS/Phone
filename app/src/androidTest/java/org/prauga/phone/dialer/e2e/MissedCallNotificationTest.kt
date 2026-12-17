@@ -120,15 +120,14 @@ class MissedCallNotificationTest {
         }
 
     /** The missed call notification for [number]. */
-    private fun notificationFor(number: String): StatusBarNotification =
-        CallTests.waitFor {
-            missedCallNotifications().firstOrNull {
-                it.notification.extras
-                    .getCharSequence(Notification.EXTRA_TITLE)
-                    ?.filter(Char::isDigit)
-                    ?.endsWith(number.takeLast(7)) == true
-            }
+    private fun notificationFor(number: String): StatusBarNotification = CallTests.waitFor {
+        missedCallNotifications().firstOrNull {
+            it.notification.extras
+                .getCharSequence(Notification.EXTRA_TITLE)
+                ?.filter(Char::isDigit)
+                ?.endsWith(number.takeLast(7)) == true
         }
+    }
 
     private fun isRead(number: String): Boolean =
         context.contentResolver

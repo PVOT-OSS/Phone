@@ -88,9 +88,7 @@ class PostCallSheetTest {
     fun startsWithTheTitle() {
         show()
         val context = ApplicationProvider.getApplicationContext<Context>()
-        compose
-            .onNodeWithText(context.getString(R.string.post_call_message))
-            .assertExists()
+        compose.onNodeWithText(context.getString(R.string.post_call_message)).assertExists()
         assertThat(dismissed).isFalse()
     }
 

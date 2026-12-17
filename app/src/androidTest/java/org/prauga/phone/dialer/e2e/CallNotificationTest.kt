@@ -363,23 +363,24 @@ class CallNotificationTest {
 
     /** Presses the call notification's button labelled [title], waiting for it to appear. */
     private fun sendAction(title: String) {
-        val action =
-            CallTests.waitFor {
-                notifications.activeNotifications.firstNotNullOfOrNull {
-                    it.notification.action(title)
-                }
+        val action = CallTests.waitFor {
+            notifications.activeNotifications.firstNotNullOfOrNull {
+                it.notification.action(title)
             }
+        }
         action.actionIntent.send()
     }
 
-    private fun Notification.action(title: String): Notification.Action? =
-        actions?.firstOrNull { it.title?.toString().equals(title, ignoreCase = true) }
+    private fun Notification.action(title: String): Notification.Action? = actions?.firstOrNull {
+        it.title?.toString().equals(title, ignoreCase = true)
+    }
 
     private val Notification.callType: Int
         get() = extras.getInt(Notification.EXTRA_CALL_TYPE)
 
-    private fun audioState(): CallAudioState? =
-        InCall.onMain { AudioModeProvider.getInstance().audioState }
+    private fun audioState(): CallAudioState? = InCall.onMain {
+        AudioModeProvider.getInstance().audioState
+    }
 
     private companion object {
         // Notification.CallStyle.CALL_TYPE_INCOMING / CALL_TYPE_ONGOING

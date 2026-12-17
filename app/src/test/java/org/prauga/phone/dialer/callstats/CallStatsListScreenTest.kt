@@ -94,17 +94,16 @@ class CallStatsListScreenTest {
             }
         }
 
-    private fun show(filter: CallStatsFilter = CallStatsFilter()) =
-        compose.setContent {
-            PhoneScreenTheme {
-                CallStatsListScreen(
-                    CallStatsUiState.Loaded(entries, total),
-                    filter,
-                    prepare = { it.details },
-                    actions = actions,
-                )
-            }
+    private fun show(filter: CallStatsFilter = CallStatsFilter()) = compose.setContent {
+        PhoneScreenTheme {
+            CallStatsListScreen(
+                CallStatsUiState.Loaded(entries, total),
+                filter,
+                prepare = { it.details },
+                actions = actions,
+            )
         }
+    }
 
     @Test
     fun showsTheTotalAndEachNumber() {

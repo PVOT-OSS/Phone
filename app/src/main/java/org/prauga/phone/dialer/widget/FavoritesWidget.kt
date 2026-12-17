@@ -65,17 +65,16 @@ object FavoritesWidgetData {
     /** The starred contacts, in their pinned order, as tiles. */
     suspend fun load(context: Context): List<FavoriteTile> =
         withContext(Dispatchers.IO) {
-            val items =
-                runCatching {
-                        UiItemLoaderComponent.get(context)
-                            .speedDialUiItemMutator()
-                            .loadSpeedDialUiItems()
-                            .await()
-                    }
-                    .getOrElse {
-                        LogUtil.e("FavoritesWidgetData.load", "could not load favorites", it)
-                        emptyList()
-                    }
+            val items = runCatching {
+                UiItemLoaderComponent.get(context)
+                    .speedDialUiItemMutator()
+                    .loadSpeedDialUiItems()
+                    .await()
+            }
+                .getOrElse {
+                    LogUtil.e("FavoritesWidgetData.load", "could not load favorites", it)
+                    emptyList()
+                }
             tiles(context, items)
         }
 
@@ -103,15 +102,14 @@ object FavoritesWidgetData {
         name: String,
         lookupKey: String,
     ): Bitmap {
-        val fromUri =
-            photoUri?.let { uri ->
-                runCatching {
-                        context.contentResolver
-                            .openInputStream(uri.toUri())
-                            ?.use(BitmapFactory::decodeStream)
-                    }
-                    .getOrNull()
+        val fromUri = photoUri?.let { uri ->
+            runCatching {
+                context.contentResolver
+                    .openInputStream(uri.toUri())
+                    ?.use(BitmapFactory::decodeStream)
             }
+                .getOrNull()
+        }
         if (fromUri != null) return fromUri
         return LetterTileDrawable(context.resources)
             .setCanonicalDialerLetterTileDetails(

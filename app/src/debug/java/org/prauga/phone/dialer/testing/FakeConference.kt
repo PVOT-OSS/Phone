@@ -27,10 +27,9 @@ class FakeConference(account: PhoneAccountHandle) : Conference(account) {
     val addedParticipants = CopyOnWriteArrayList<Uri>()
 
     /** Lets the user add people straight to the conference, as a network-hosted one does. */
-    fun acceptParticipants() =
-        FakeCarrier.onMain {
-            connectionCapabilities = connectionCapabilities or Connection.CAPABILITY_ADD_PARTICIPANT
-        }
+    fun acceptParticipants() = FakeCarrier.onMain {
+        connectionCapabilities = connectionCapabilities or Connection.CAPABILITY_ADD_PARTICIPANT
+    }
 
     override fun onAddConferenceParticipants(participants: List<Uri>) {
         addedParticipants += participants

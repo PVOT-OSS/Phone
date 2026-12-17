@@ -137,6 +137,7 @@ class CallSettingsTest {
         InCall.waitForState(DialerCallState.ACTIVE)
     }
 
-    private fun requestedOrientation(): Int? =
-        InCall.onMain { InCallPresenter.getInstance().activity?.requestedOrientation }
+    private fun requestedOrientation(): Int? = InCall.onMain {
+        InCallPresenter.getInstance().activity?.requestedOrientation
+    }
 }

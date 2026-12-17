@@ -145,7 +145,9 @@ class SearchResults(private val context: Context) {
                     SearchCursorManager.RowType.NEARBY_PLACES_HEADER ->
                         SearchRow.Header(
                             "header_$position",
-                            manager.getCursor(position).getString(SearchCursor.HEADER_TEXT_POSITION),
+                            manager
+                                .getCursor(position)
+                                .getString(SearchCursor.HEADER_TEXT_POSITION),
                         )
                     SearchCursorManager.RowType.CONTACT_ROW ->
                         number(manager.getCursor(position), SearchRow.Kind.CONTACT, position, query)

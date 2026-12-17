@@ -48,8 +48,10 @@ class IncomingCallFactsProvider(
         )
     }
 
-    private fun isEmergencyNumber(number: String): Boolean =
-        runCatching { telephony.isEmergencyNumber(number) }.getOrDefault(false)
+    private fun isEmergencyNumber(number: String): Boolean = runCatching {
+        telephony.isEmergencyNumber(number)
+    }
+        .getOrDefault(false)
 
     private fun isContact(number: String): Boolean {
         val uri =
@@ -60,22 +62,21 @@ class IncomingCallFactsProvider(
         }
     }
 
-    private fun isFixedDialingNumber(number: String): Boolean =
-        runCatching {
-                val countryIso = telephony.simCountryIso
-                context.contentResolver.query(FDN_URI, arrayOf(FDN_NUMBER), null, null, null)?.use {
-                    while (it.moveToNext()) {
-                        val fdn = it.getString(0)
-                        if (
-                            !fdn.isNullOrEmpty() &&
-                                PhoneNumberUtils.areSamePhoneNumber(fdn, number, countryIso)
-                        )
-                            return@runCatching true
-                    }
-                    false
-                } ?: false
+    private fun isFixedDialingNumber(number: String): Boolean = runCatching {
+        val countryIso = telephony.simCountryIso
+        context.contentResolver.query(FDN_URI, arrayOf(FDN_NUMBER), null, null, null)?.use {
+            while (it.moveToNext()) {
+                val fdn = it.getString(0)
+                if (
+                    !fdn.isNullOrEmpty() &&
+                        PhoneNumberUtils.areSamePhoneNumber(fdn, number, countryIso)
+                )
+                    return@runCatching true
             }
-            .getOrDefault(false)
+            false
+        } ?: false
+    }
+        .getOrDefault(false)
 
     private fun latestCallDate(number: String, outgoingOnly: Boolean): Long? {
         val uri =
@@ -120,14 +121,13 @@ class IncomingCallFactsProvider(
         val seconds =
             if (canReadConfig) {
                 runCatching {
-                        context
-                            .getSystemService(CarrierConfigManager::class.java)
-                            .config
-                            ?.getInt(
-                                CarrierConfigManager
-                                    .KEY_DURATION_BLOCKING_DISABLED_AFTER_EMERGENCY_INT
-                            )
-                    }
+                    context
+                        .getSystemService(CarrierConfigManager::class.java)
+                        .config
+                        ?.getInt(
+                            CarrierConfigManager.KEY_DURATION_BLOCKING_DISABLED_AFTER_EMERGENCY_INT
+                        )
+                }
                     .getOrNull()
             } else {
                 null

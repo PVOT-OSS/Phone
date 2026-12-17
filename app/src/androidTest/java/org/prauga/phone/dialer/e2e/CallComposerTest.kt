@@ -131,18 +131,17 @@ class CallComposerTest {
                     .findObjects(By.pkg(context.packageName))
                     .mapNotNull { it.text }
                     .distinct()
-            val extras =
-                InCall.onMain {
-                    CallList.getInstance().incomingCall?.let { call ->
-                        // Package-private in DialerCall; only for this message.
-                        val telecomCall =
-                            call.javaClass
-                                .getDeclaredMethod("getTelecomCall")
-                                .apply { isAccessible = true }
-                                .invoke(call)
-                        (telecomCall as Call).details.extras?.keySet()
-                    }
+            val extras = InCall.onMain {
+                CallList.getInstance().incomingCall?.let { call ->
+                    // Package-private in DialerCall; only for this message.
+                    val telecomCall =
+                        call.javaClass
+                            .getDeclaredMethod("getTelecomCall")
+                            .apply { isAccessible = true }
+                            .invoke(call)
+                    (telecomCall as Call).details.extras?.keySet()
                 }
+            }
             "\"$text\" not shown; the app shows: $shown; the call's extras: $extras"
         }
 

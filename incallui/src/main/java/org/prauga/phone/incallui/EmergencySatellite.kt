@@ -38,16 +38,15 @@ object EmergencySatellite {
      */
     @JvmStatic
     fun onEvent(callId: String, extras: Bundle?) {
-        val intent =
-            extras?.let {
-                runCatching {
-                        it.getParcelable(
-                            TelephonyManager.EXTRA_EMERGENCY_CALL_TO_SATELLITE_LAUNCH_INTENT,
-                            PendingIntent::class.java,
-                        )
-                    }
-                    .getOrNull()
+        val intent = extras?.let {
+            runCatching {
+                it.getParcelable(
+                    TelephonyManager.EXTRA_EMERGENCY_CALL_TO_SATELLITE_LAUNCH_INTENT,
+                    PendingIntent::class.java,
+                )
             }
+                .getOrNull()
+        }
         if (intent == null) {
             // Nothing to open: the device has no app for it.
             LogUtil.i("EmergencySatellite.onEvent", "no app to hand over to")

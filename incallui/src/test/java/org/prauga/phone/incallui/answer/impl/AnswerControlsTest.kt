@@ -82,14 +82,13 @@ class AnswerControlsTest {
             }
         }
 
-    private fun show(state: AnswerUiState) =
-        compose.setContent {
-            PhoneScreenTheme {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-                    AnswerControls(state, actions)
-                }
+    private fun show(state: AnswerUiState) = compose.setContent {
+        PhoneScreenTheme {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                AnswerControls(state, actions)
             }
         }
+    }
 
     private fun swipeState() =
         AnswerUiState().apply {

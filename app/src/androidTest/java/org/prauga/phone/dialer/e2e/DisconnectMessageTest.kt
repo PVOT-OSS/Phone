@@ -99,8 +99,9 @@ class DisconnectMessageTest {
         findText(context.getString(R.string.video_call_not_available_title))
         findButton(POSITIVE, context.getString(R.string.voice_call)).click()
 
-        val voiceCall =
-            CallTests.waitFor { FakeCarrier.connections.firstOrNull()?.takeIf { it !== videoCall } }
+        val voiceCall = CallTests.waitFor {
+            FakeCarrier.connections.firstOrNull()?.takeIf { it !== videoCall }
+        }
         check(voiceCall.spec.number == number) { "voice call went to ${voiceCall.spec.number}" }
         check(voiceCall.videoState == VideoProfile.STATE_AUDIO_ONLY) {
             "voice call has video state ${voiceCall.videoState}"

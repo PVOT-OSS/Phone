@@ -54,17 +54,16 @@ class ConferenceManagerScreenTest {
             canDisconnect = true,
         )
 
-    private fun show(vararg participants: ConferenceParticipant) =
-        compose.setContent {
-            PhoneScreenTheme {
-                ConferenceManagerScreen(
-                    participants = participants.toList(),
-                    onSeparate = { events += "separate $it" },
-                    onDisconnect = { events += "disconnect $it" },
-                    onBack = { events += "back" },
-                )
-            }
+    private fun show(vararg participants: ConferenceParticipant) = compose.setContent {
+        PhoneScreenTheme {
+            ConferenceManagerScreen(
+                participants = participants.toList(),
+                onSeparate = { events += "separate $it" },
+                onDisconnect = { events += "disconnect $it" },
+                onBack = { events += "back" },
+            )
         }
+    }
 
     @Test
     fun aParticipantCanBeSplitOutOrHungUpOn() {

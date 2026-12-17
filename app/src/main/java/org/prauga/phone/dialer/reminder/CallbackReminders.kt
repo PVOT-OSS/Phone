@@ -37,17 +37,16 @@ data class CallbackReminder(
         private const val KEY_NAME = "name"
         private const val KEY_AT = "at"
 
-        fun fromJson(id: Int, json: String): CallbackReminder? =
-            runCatching {
-                    val o = JSONObject(json)
-                    CallbackReminder(
-                        id,
-                        o.getString(KEY_NUMBER),
-                        o.optString(KEY_NAME).takeIf { !o.isNull(KEY_NAME) },
-                        o.getLong(KEY_AT),
-                    )
-                }
-                .getOrNull()
+        fun fromJson(id: Int, json: String): CallbackReminder? = runCatching {
+            val o = JSONObject(json)
+            CallbackReminder(
+                id,
+                o.getString(KEY_NUMBER),
+                o.optString(KEY_NAME).takeIf { !o.isNull(KEY_NAME) },
+                o.getLong(KEY_AT),
+            )
+        }
+            .getOrNull()
     }
 }
 

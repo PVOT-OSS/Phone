@@ -106,10 +106,9 @@ object CallStatsLoader {
         // Sorting by number keeps most equal numbers together; merge the rest.
         val merged = mutableListOf<CallStatsEntry>()
         for (entry in entries) {
-            val same =
-                merged.firstOrNull {
-                    numbersEqual(it.details.number.orEmpty(), entry.details.number.orEmpty())
-                }
+            val same = merged.firstOrNull {
+                numbersEqual(it.details.number.orEmpty(), entry.details.number.orEmpty())
+            }
             if (same != null) same.details.mergeWith(entry.details) else merged += entry
         }
         return merged
@@ -258,23 +257,22 @@ class CallStatsListViewModel(
         }
         val filter = _filter.value
         loadJob?.cancel()
-        loadJob =
-            viewModelScope.launch {
-                raw =
-                    try {
-                        withContext(ioDispatcher) { load(filter.from, filter.to) }
-                    } catch (e: SecurityException) {
-                        LogUtil.e(
-                            "CallStatsListViewModel.refresh",
-                            "permission revoked while loading",
-                            e,
-                        )
-                        _state.value = CallStatsUiState.NeedsPermission
-                        return@launch
-                    }
-                contactInfoCache.invalidate()
-                publish()
-            }
+        loadJob = viewModelScope.launch {
+            raw =
+                try {
+                    withContext(ioDispatcher) { load(filter.from, filter.to) }
+                } catch (e: SecurityException) {
+                    LogUtil.e(
+                        "CallStatsListViewModel.refresh",
+                        "permission revoked while loading",
+                        e,
+                    )
+                    _state.value = CallStatsUiState.NeedsPermission
+                    return@launch
+                }
+            contactInfoCache.invalidate()
+            publish()
+        }
     }
 
     /** Shows calls from [from] to [to], or every call for -1 and -1. */

@@ -31,11 +31,10 @@ object CallTests {
      * Waits for something showing [label]: as its text or, for the call screen's icon buttons,
      * which name themselves to TalkBack, as its description. Null if it never shows.
      */
-    fun findLabel(device: UiDevice, label: String): UiObject2? =
-        runCatching {
-                waitFor { device.findObject(By.text(label)) ?: device.findObject(By.desc(label)) }
-            }
-            .getOrNull()
+    fun findLabel(device: UiDevice, label: String): UiObject2? = runCatching {
+        waitFor { device.findObject(By.text(label)) ?: device.findObject(By.desc(label)) }
+    }
+        .getOrNull()
 
     fun <T : Any> waitFor(timeoutMillis: Long = TIMEOUT_MILLIS, block: () -> T?): T {
         val deadline = System.currentTimeMillis() + timeoutMillis

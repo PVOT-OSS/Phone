@@ -146,15 +146,14 @@ private class PhoneCarScreen(carContext: CarContext) : Screen(carContext) {
     private fun load(tab: String) {
         loadingTab = tab
         loader.execute {
-            val loaded =
-                runCatching {
-                        when (tab) {
-                            TAB_FAVORITES -> CarCallLists.contacts(carContext, starredOnly = true)
-                            TAB_CONTACTS -> CarCallLists.contacts(carContext, starredOnly = false)
-                            else -> CarCallLists.recents(carContext)
-                        }
-                    }
-                    .getOrDefault(emptyList())
+            val loaded = runCatching {
+                when (tab) {
+                    TAB_FAVORITES -> CarCallLists.contacts(carContext, starredOnly = true)
+                    TAB_CONTACTS -> CarCallLists.contacts(carContext, starredOnly = false)
+                    else -> CarCallLists.recents(carContext)
+                }
+            }
+                .getOrDefault(emptyList())
             carContext.mainExecutor.execute {
                 if (loadingTab == tab) loadingTab = null
                 if (tab == activeTab) {

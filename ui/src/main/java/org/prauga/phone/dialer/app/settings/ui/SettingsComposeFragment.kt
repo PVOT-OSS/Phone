@@ -260,8 +260,9 @@ private fun DividedColumn(
 }
 
 /** A settings row's leading icon, bare and tinted as grouped rows show them; null for none. */
-fun settingsIcon(@DrawableRes icon: Int?): (@Composable () -> Unit)? =
-    icon?.let { res -> { Icon(painterResource(res), contentDescription = null) } }
+fun settingsIcon(@DrawableRes icon: Int?): (@Composable () -> Unit)? = icon?.let { res ->
+    { Icon(painterResource(res), contentDescription = null) }
+}
 
 /** Measurements shared by the settings groups. */
 object SettingsGroupDefaults {

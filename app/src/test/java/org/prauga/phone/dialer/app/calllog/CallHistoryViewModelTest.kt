@@ -112,8 +112,7 @@ class CallHistoryViewModelTest {
     @Test
     fun loadsTheRequestedCallType() {
         val vm = viewModel(callType = Calls.MISSED_TYPE)
-        assertThat(repository.loadedTypes)
-            .containsExactly(Calls.MISSED_TYPE)
+        assertThat(repository.loadedTypes).containsExactly(Calls.MISSED_TYPE)
         assertThat(vm.loaded.groups).containsExactly(ada, bea).inOrder()
     }
 

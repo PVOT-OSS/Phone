@@ -48,8 +48,7 @@ class HelplinesScreenshotTest {
     }
 
     private fun screenshot(name: String?) {
-        val resources =
-            ApplicationProvider.getApplicationContext<Context>().resources
+        val resources = ApplicationProvider.getApplicationContext<Context>().resources
         val items =
             listOf(
                 Item().apply {

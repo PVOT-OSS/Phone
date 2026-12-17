@@ -233,10 +233,9 @@ class DialerSettingsActivity :
         setTitle(title)
     }
 
-    private fun isSettingsScreen(fragmentClass: String): Boolean =
-        SETTINGS_PACKAGES.any {
-            fragmentClass.startsWith(it) && '.' !in fragmentClass.removePrefix(it)
-        }
+    private fun isSettingsScreen(fragmentClass: String): Boolean = SETTINGS_PACKAGES.any {
+        fragmentClass.startsWith(it) && '.' !in fragmentClass.removePrefix(it)
+    }
 
     private fun instantiate(fragmentClass: String): Fragment? =
         try {

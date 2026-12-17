@@ -199,16 +199,15 @@ constructor(
         val loaded = _state.value as? SpeedDialUiState.Loaded ?: return
         if (!hasPermission()) return
         val items = loaded.all
-        saveJob =
-            viewModelScope.launch {
-                try {
-                    repository.savePositions(items)
-                    onSaved(items)
-                    refreshWidget()
-                } catch (e: Exception) {
-                    LogUtil.e("SpeedDialViewModel.savePositions", "could not save the order", e)
-                }
+        saveJob = viewModelScope.launch {
+            try {
+                repository.savePositions(items)
+                onSaved(items)
+                refreshWidget()
+            } catch (e: Exception) {
+                LogUtil.e("SpeedDialViewModel.savePositions", "could not save the order", e)
             }
+        }
     }
 
     /** Remembers [channel] as the one to call when [item] is tapped, and shows it on the item. */
@@ -226,27 +225,26 @@ constructor(
 
     private fun update(block: suspend () -> List<SpeedDialUiItem>) {
         loadJob?.cancel()
-        loadJob =
-            viewModelScope.launch {
-                saveJob?.join()
-                _state.value =
-                    try {
-                        stateOf(block())
-                    } catch (e: SecurityException) {
-                        LogUtil.e(
-                            "SpeedDialViewModel.update",
-                            "permission revoked while loading",
-                            e,
-                        )
-                        SpeedDialUiState.NeedsPermission
-                    } catch (e: Exception) {
-                        LogUtil.e("SpeedDialViewModel.update", "could not load favorites", e)
-                        // What is on screen stays; a first load that fails shows the empty state.
-                        if (_state.value is SpeedDialUiState.Loading) SpeedDialUiState.Empty
-                        else _state.value
-                    }
-                if (_state.value is SpeedDialUiState.Loaded) refreshWidget()
-            }
+        loadJob = viewModelScope.launch {
+            saveJob?.join()
+            _state.value =
+                try {
+                    stateOf(block())
+                } catch (e: SecurityException) {
+                    LogUtil.e(
+                        "SpeedDialViewModel.update",
+                        "permission revoked while loading",
+                        e,
+                    )
+                    SpeedDialUiState.NeedsPermission
+                } catch (e: Exception) {
+                    LogUtil.e("SpeedDialViewModel.update", "could not load favorites", e)
+                    // What is on screen stays; a first load that fails shows the empty state.
+                    if (_state.value is SpeedDialUiState.Loading) SpeedDialUiState.Empty
+                    else _state.value
+                }
+            if (_state.value is SpeedDialUiState.Loaded) refreshWidget()
+        }
     }
 
     override fun onCleared() {

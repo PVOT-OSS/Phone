@@ -786,7 +786,8 @@ private fun RowDetails(row: CallLogRowUi) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodySmall,
-                color = row.accountColor?.let(::Color) ?: MaterialTheme.colorScheme.onSurfaceVariant,
+                color =
+                    row.accountColor?.let(::Color) ?: MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

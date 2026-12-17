@@ -124,34 +124,32 @@ class ConferenceParticipants(private val context: Context) {
     private fun rebuild() {
         val cache = ContactInfoCache.getInstance(context)
         val preferences = ContactsComponent.get(context).contactDisplayPreferences()
-        participants =
-            infos.map { info ->
-                val call = info.call
-                if (!info.lookupComplete) {
-                    cache.findInfo(
-                        call,
-                        call.state == DialerCallState.INCOMING,
-                        LookupCallback(this),
-                    )
-                }
-                val contact = info.contact
-                val name =
-                    call.updateNameIfRestricted(
-                        preferences.getDisplayName(contact.namePrimary, contact.nameAlternative)
-                    )
-                ConferenceParticipant(
-                    callId = call.id,
-                    name = name?.takeIf { it.isNotEmpty() },
-                    number = contact.number?.takeIf { it.isNotEmpty() },
-                    photoUri = contact.displayPhotoUri?.toString(),
-                    colorKey = contact.lookupKey ?: contact.number.orEmpty(),
-                    onHold = call.nonConferenceState == DialerCallState.ONHOLD,
-                    canSeparate =
-                        parentCanSeparate &&
-                            call.can(Call.Details.CAPABILITY_SEPARATE_FROM_CONFERENCE),
-                    canDisconnect = call.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE),
+        participants = infos.map { info ->
+            val call = info.call
+            if (!info.lookupComplete) {
+                cache.findInfo(
+                    call,
+                    call.state == DialerCallState.INCOMING,
+                    LookupCallback(this),
                 )
             }
+            val contact = info.contact
+            val name =
+                call.updateNameIfRestricted(
+                    preferences.getDisplayName(contact.namePrimary, contact.nameAlternative)
+                )
+            ConferenceParticipant(
+                callId = call.id,
+                name = name?.takeIf { it.isNotEmpty() },
+                number = contact.number?.takeIf { it.isNotEmpty() },
+                photoUri = contact.displayPhotoUri?.toString(),
+                colorKey = contact.lookupKey ?: contact.number.orEmpty(),
+                onHold = call.nonConferenceState == DialerCallState.ONHOLD,
+                canSeparate =
+                    parentCanSeparate && call.can(Call.Details.CAPABILITY_SEPARATE_FROM_CONFERENCE),
+                canDisconnect = call.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE),
+            )
+        }
     }
 
     /** Holds the participants weakly, as the contact cache may answer after the screen is gone. */

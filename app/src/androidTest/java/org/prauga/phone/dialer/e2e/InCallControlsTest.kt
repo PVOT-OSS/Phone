@@ -92,6 +92,7 @@ class InCallControlsTest {
         return InCall.waitForState(DialerCallState.ACTIVE) to far
     }
 
-    private fun audioState(): CallAudioState? =
-        InCall.onMain { AudioModeProvider.getInstance().audioState }
+    private fun audioState(): CallAudioState? = InCall.onMain {
+        AudioModeProvider.getInstance().audioState
+    }
 }

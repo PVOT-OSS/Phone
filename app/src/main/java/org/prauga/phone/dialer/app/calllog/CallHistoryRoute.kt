@@ -76,16 +76,13 @@ fun CallHistoryRoute(
     val context = LocalContext.current
     val loadedState by viewModel.state.collectAsStateWithLifecycle()
     // Contacts and Blocked narrow the loaded rows; All and Missed come from the query.
-    val state =
-        loadedState.let { loaded ->
-            if (loaded is CallHistoryUiState.Loaded && filter.narrows) {
-                loaded.copy(
-                    groups = loaded.groups.filter { filter.matches(it, loaded.blockedNumbers) }
-                )
-            } else {
-                loaded
-            }
+    val state = loadedState.let { loaded ->
+        if (loaded is CallHistoryUiState.Loaded && filter.narrows) {
+            loaded.copy(groups = loaded.groups.filter { filter.matches(it, loaded.blockedNumbers) })
+        } else {
+            loaded
         }
+    }
     val currentOnShowDialpad by rememberUpdatedState(onShowDialpad)
     val currentOnMissedCallRead by rememberUpdatedState(onMissedCallRead)
     val currentOnSelectionModeChanged by rememberUpdatedState(onSelectionModeChanged)

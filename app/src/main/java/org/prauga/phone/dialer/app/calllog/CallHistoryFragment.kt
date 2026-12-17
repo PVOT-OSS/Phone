@@ -266,15 +266,14 @@ class CallHistoryFragment : Fragment() {
 @Composable
 internal fun recentsFilterLabels(
     filters: List<CallLogFilter> = CallLogFilter.entries
-): List<String> =
-    filters.map {
-        stringResource(
-            when (it) {
-                CallLogFilter.ALL -> R.string.call_log_all_title
-                CallLogFilter.MISSED -> R.string.call_log_missed_title
-                CallLogFilter.VOICEMAIL -> R.string.tab_title_voicemail
-                CallLogFilter.CONTACTS -> R.string.call_log_contacts_title
-                CallLogFilter.BLOCKED -> R.string.call_log_blocked_title
-            }
-        )
-    }
+): List<String> = filters.map {
+    stringResource(
+        when (it) {
+            CallLogFilter.ALL -> R.string.call_log_all_title
+            CallLogFilter.MISSED -> R.string.call_log_missed_title
+            CallLogFilter.VOICEMAIL -> R.string.tab_title_voicemail
+            CallLogFilter.CONTACTS -> R.string.call_log_contacts_title
+            CallLogFilter.BLOCKED -> R.string.call_log_blocked_title
+        }
+    )
+}

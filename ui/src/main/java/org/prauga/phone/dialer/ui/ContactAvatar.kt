@@ -92,8 +92,9 @@ fun ContactAvatar(
 internal object ContactPhotoCache {
     private val cache = LruCache<String, ImageBitmap>(200)
 
-    fun cached(photoUri: String?, sizePx: Int): ImageBitmap? =
-        photoUri?.let { cache.get(key(it, sizePx)) }
+    fun cached(photoUri: String?, sizePx: Int): ImageBitmap? = photoUri?.let {
+        cache.get(key(it, sizePx))
+    }
 
     suspend fun load(context: Context, photoUri: String, sizePx: Int): ImageBitmap? =
         withContext(Dispatchers.IO) {

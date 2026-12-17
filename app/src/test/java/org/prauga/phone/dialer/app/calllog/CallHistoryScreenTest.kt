@@ -130,18 +130,17 @@ class CallHistoryScreenTest {
 
     private val actions = RecordingActions()
 
-    private fun show(showEmptyAction: Boolean = true) =
-        compose.setContent {
-            PhoneScreenTheme {
-                CallHistoryScreen(
-                    state = state,
-                    emptyMessage = R.string.call_log_all_empty,
-                    showEmptyAction = showEmptyAction,
-                    actions = actions,
-                    selectable = true,
-                )
-            }
+    private fun show(showEmptyAction: Boolean = true) = compose.setContent {
+        PhoneScreenTheme {
+            CallHistoryScreen(
+                state = state,
+                emptyMessage = R.string.call_log_all_empty,
+                showEmptyAction = showEmptyAction,
+                actions = actions,
+                selectable = true,
+            )
         }
+    }
 
     @Test
     fun callsSitUnderTheirDay() {

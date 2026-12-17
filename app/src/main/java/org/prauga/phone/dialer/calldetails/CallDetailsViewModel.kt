@@ -148,25 +148,24 @@ internal class CallDetailsViewModel(
         loadJob?.cancel()
         ui = map()
         loadBlocked()
-        loadJob =
-            viewModelScope.launch {
-                val recordings = withContext(Dispatchers.IO) { loadRecordings() }
-                val transcripts =
-                    try {
-                        val ids = ImmutableSet.copyOf(entries.entriesList.map { it.callMappingId })
-                        RttTranscriptUtil.getAvailableRttTranscriptIds(application, ids).await()
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        LogUtil.w(
-                            "CallDetailsViewModel.load",
-                            "no transcripts: %s",
-                            e.javaClass.simpleName,
-                        )
-                        emptySet()
-                    }
-                ui = map(recordings, transcripts)
-            }
+        loadJob = viewModelScope.launch {
+            val recordings = withContext(Dispatchers.IO) { loadRecordings() }
+            val transcripts =
+                try {
+                    val ids = ImmutableSet.copyOf(entries.entriesList.map { it.callMappingId })
+                    RttTranscriptUtil.getAvailableRttTranscriptIds(application, ids).await()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    LogUtil.w(
+                        "CallDetailsViewModel.load",
+                        "no transcripts: %s",
+                        e.javaClass.simpleName,
+                    )
+                    emptySet()
+                }
+            ui = map(recordings, transcripts)
+        }
         if (ui?.header?.usedAssistedDialing == true) {
             viewModelScope.launch {
                 assistedDialingCountryCode =

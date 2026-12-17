@@ -34,21 +34,21 @@ object ComposerPicture {
     fun shrink(context: Context, picture: Uri, maxBytes: Long): ByteArray? {
         val bitmap =
             runCatching {
-                    ImageDecoder.decodeBitmap(
-                        ImageDecoder.createSource(context.contentResolver, picture)
-                    ) { decoder, info, _ ->
-                        val longest = max(info.size.width, info.size.height)
-                        if (longest > START_SIDE) {
-                            val scale = START_SIDE.toFloat() / longest
-                            decoder.setTargetSize(
-                                (info.size.width * scale).roundToInt(),
-                                (info.size.height * scale).roundToInt(),
-                            )
-                        }
-                        // Software bitmaps can be scaled and compressed.
-                        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                ImageDecoder.decodeBitmap(
+                    ImageDecoder.createSource(context.contentResolver, picture)
+                ) { decoder, info, _ ->
+                    val longest = max(info.size.width, info.size.height)
+                    if (longest > START_SIDE) {
+                        val scale = START_SIDE.toFloat() / longest
+                        decoder.setTargetSize(
+                            (info.size.width * scale).roundToInt(),
+                            (info.size.height * scale).roundToInt(),
+                        )
                     }
+                    // Software bitmaps can be scaled and compressed.
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
                 }
+            }
                 .getOrNull() ?: return null
         return fitUnder(maxBytes, max(bitmap.width, bitmap.height)) { side, quality ->
             val scale = side.toFloat() / max(bitmap.width, bitmap.height)

@@ -350,54 +350,52 @@ class CallHistoryViewModel(
 
     private fun load() {
         loadJob?.cancel()
-        loadJob =
-            viewModelScope.launch {
-                try {
-                    val groups = repository.load(callType)
-                    if (groups.isEmpty()) {
-                        forgetDeleted(groups)
-                        _state.value = CallHistoryUiState.Empty
-                        loadedOnce = true
-                        return@launch
-                    }
-                    // The rows show now, with the blocked numbers as last known (a number not
-                    // looked
-                    // up yet keeps what the last list said of it); the lookup follows. The rows,
-                    // what
-                    // hides them and the blocked set go out together, so a row waiting on undo
-                    // never
-                    // shows between two states.
-                    contactInfoCache.expireAll()
-                    if (lookingUp) contactInfoCache.start()
-                    val numbers = groups.mapTo(LinkedHashSet()) { it.number }
-                    val previous =
-                        (_state.value as? CallHistoryUiState.Loaded)?.blockedNumbers.orEmpty()
-                    val blockedNow =
-                        numbers.filterTo(HashSet()) { knownBlocked[it] ?: (it in previous) }
-                    val rows = resolveRows(groups, blockedNow)
+        loadJob = viewModelScope.launch {
+            try {
+                val groups = repository.load(callType)
+                if (groups.isEmpty()) {
                     forgetDeleted(groups)
-                    _state.value =
-                        CallHistoryUiState.Loaded(groups, blockedNow, pendingDeletes, rows)
+                    _state.value = CallHistoryUiState.Empty
                     loadedOnce = true
-
-                    val unknown = numbers.filter { it !in knownBlocked }
-                    if (unknown.isNotEmpty()) {
-                        val blocked = repository.blocked(unknown)
-                        unknown.forEach { knownBlocked[it] = it in blocked }
-                        updateBlocked { it - unknown.toSet() + blocked }
-                    }
-                } catch (e: SecurityException) {
-                    LogUtil.e("CallHistoryViewModel.refresh", "permission revoked while loading", e)
-                    _state.value = CallHistoryUiState.NeedsPermission
-                } catch (e: Exception) {
-                    // The provider can fail in other ways too; the list keeps what it had and says
-                    // so.
-                    LogUtil.e("CallHistoryViewModel.refresh", "loading the call log failed", e)
-                    if (_state.value is CallHistoryUiState.Loading)
-                        _state.value = CallHistoryUiState.Empty
-                    _errors.tryEmit(R.string.call_history_load_failed)
+                    return@launch
                 }
+                // The rows show now, with the blocked numbers as last known (a number not
+                // looked
+                // up yet keeps what the last list said of it); the lookup follows. The rows,
+                // what
+                // hides them and the blocked set go out together, so a row waiting on undo
+                // never
+                // shows between two states.
+                contactInfoCache.expireAll()
+                if (lookingUp) contactInfoCache.start()
+                val numbers = groups.mapTo(LinkedHashSet()) { it.number }
+                val previous =
+                    (_state.value as? CallHistoryUiState.Loaded)?.blockedNumbers.orEmpty()
+                val blockedNow =
+                    numbers.filterTo(HashSet()) { knownBlocked[it] ?: (it in previous) }
+                val rows = resolveRows(groups, blockedNow)
+                forgetDeleted(groups)
+                _state.value = CallHistoryUiState.Loaded(groups, blockedNow, pendingDeletes, rows)
+                loadedOnce = true
+
+                val unknown = numbers.filter { it !in knownBlocked }
+                if (unknown.isNotEmpty()) {
+                    val blocked = repository.blocked(unknown)
+                    unknown.forEach { knownBlocked[it] = it in blocked }
+                    updateBlocked { it - unknown.toSet() + blocked }
+                }
+            } catch (e: SecurityException) {
+                LogUtil.e("CallHistoryViewModel.refresh", "permission revoked while loading", e)
+                _state.value = CallHistoryUiState.NeedsPermission
+            } catch (e: Exception) {
+                // The provider can fail in other ways too; the list keeps what it had and says
+                // so.
+                LogUtil.e("CallHistoryViewModel.refresh", "loading the call log failed", e)
+                if (_state.value is CallHistoryUiState.Loading)
+                    _state.value = CallHistoryUiState.Empty
+                _errors.tryEmit(R.string.call_history_load_failed)
             }
+        }
     }
 
     /**
@@ -431,17 +429,15 @@ class CallHistoryViewModel(
     private fun resolveRows() {
         val loaded = _state.value as? CallHistoryUiState.Loaded ?: return
         rowsJob?.cancel()
-        rowsJob =
-            viewModelScope.launch {
-                val rows = resolveRows(loaded.groups, loaded.blockedNumbers)
-                val current = _state.value as? CallHistoryUiState.Loaded ?: return@launch
-                if (
-                    current.groups === loaded.groups &&
-                        current.blockedNumbers == loaded.blockedNumbers
-                ) {
-                    _state.value = current.copy(rows = rows)
-                }
+        rowsJob = viewModelScope.launch {
+            val rows = resolveRows(loaded.groups, loaded.blockedNumbers)
+            val current = _state.value as? CallHistoryUiState.Loaded ?: return@launch
+            if (
+                current.groups === loaded.groups && current.blockedNumbers == loaded.blockedNumbers
+            ) {
+                _state.value = current.copy(rows = rows)
             }
+        }
     }
 
     /** Hides or shows calls at once, in the state the list reads. */
@@ -474,12 +470,11 @@ class CallHistoryViewModel(
     fun deleteLater(group: CallLogGroup) {
         undoTimers.remove(group.rowId)?.timer?.cancel()
         updatePendingDeletes { it + group.callIds }
-        val timer =
-            viewModelScope.launch {
-                delay(UNDO_WINDOW_MS)
-                undoTimers -= group.rowId
-                delete(listOf(group))
-            }
+        val timer = viewModelScope.launch {
+            delay(UNDO_WINDOW_MS)
+            undoTimers -= group.rowId
+            delete(listOf(group))
+        }
         undoTimers[group.rowId] = PendingDelete(group, timer)
     }
 

@@ -394,5 +394,6 @@ private fun PrivateWebView(url: String) {
 private val WebsitePanelHeight = 360.dp
 
 @Composable
-private fun HelplineItem.displayName(): String =
-    name.ifEmpty { stringResource(R.string.unknown_helpline_name) }
+private fun HelplineItem.displayName(): String = name.ifEmpty {
+    stringResource(R.string.unknown_helpline_name)
+}

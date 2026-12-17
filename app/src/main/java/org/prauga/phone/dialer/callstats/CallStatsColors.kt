@@ -24,5 +24,6 @@ internal fun PvotProportionBarColors.colorFor(type: Int): Color =
     segmentColors[StatTypes.indexOf(type).let { if (it < 0) StatTypes.lastIndex else it }]
 
 /** [fractions] by call type, as a bar's segments in [StatTypes] order; types not given are 0. */
-internal fun segmentsOf(fractions: Map<Int, Float>): List<Float> =
-    StatTypes.map { fractions[it] ?: 0f }
+internal fun segmentsOf(fractions: Map<Int, Float>): List<Float> = StatTypes.map {
+    fractions[it] ?: 0f
+}

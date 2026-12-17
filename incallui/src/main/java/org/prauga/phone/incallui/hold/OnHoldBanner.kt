@@ -118,10 +118,7 @@ object OnHoldBannerHost {
     @JvmStatic
     fun create(context: Context, info: SecondaryInfo): View =
         ComposeView(context).apply {
-            setViewCompositionStrategy(
-                ViewCompositionStrategy
-                    .DisposeOnViewTreeLifecycleDestroyed
-            )
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 PhoneScreenTheme(fillBackground = false) {
                     OnHoldBanner(

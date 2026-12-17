@@ -116,10 +116,9 @@ class SettingsScreensTest {
                 )
             }
         }
-        val other =
-            values.first {
-                it != context.getString(R.string.display_options_sort_by_given_name_value)
-            }
+        val other = values.first {
+            it != context.getString(R.string.display_options_sort_by_given_name_value)
+        }
         compose.onNodeWithTag(TestTags.settingsRow(key)).performClick()
         compose.onNodeWithTag(TestTags.settingsOption(other)).performClick()
         compose.waitForIdle()

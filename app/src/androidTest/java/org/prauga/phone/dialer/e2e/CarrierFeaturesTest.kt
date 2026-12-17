@@ -91,8 +91,9 @@ class CarrierFeaturesTest {
             "call can't be forwarded"
         }
         InCall.onMain { InCallPresenter.getInstance().showInCall(false, false) }
-        val activity =
-            CallTests.waitFor { InCall.onMain { InCallPresenter.getInstance().activity } }
+        val activity = CallTests.waitFor {
+            InCall.onMain { InCallPresenter.getInstance().activity }
+        }
 
         InCall.onMain {
             NumberPromptDialogFragment.show(
@@ -138,14 +139,13 @@ class CarrierFeaturesTest {
         FakeCarrier.ring(context, FakeCallSpec(CallTests.freshNumber()))
         InCall.waitForState(DialerCallState.INCOMING)
         InCall.onMain { checkNotNull(CallList.getInstance().incomingCall).answer() }
-        val active =
-            CallTests.waitFor {
-                InCall.onMain {
-                    CallList.getInstance().activeCall?.takeIf {
-                        CallList.getInstance().backgroundCall != null
-                    }
+        val active = CallTests.waitFor {
+            InCall.onMain {
+                CallList.getInstance().activeCall?.takeIf {
+                    CallList.getInstance().backgroundCall != null
                 }
             }
+        }
         InCall.onMain { TelecomAdapter.getInstance().merge(active.id) }
         val conference = CallTests.waitFor { first.conference as? FakeConference }
         conference.acceptParticipants()
@@ -272,12 +272,11 @@ class CarrierFeaturesTest {
         }
 
         val notifications = context.getSystemService(NotificationManager::class.java)
-        val notification =
-            CallTests.waitFor {
-                notifications.activeNotifications
-                    .map { it.notification }
-                    .firstOrNull { it.channelId == NotificationChannelId.ONGOING_CALL }
-            }
+        val notification = CallTests.waitFor {
+            notifications.activeNotifications
+                .map { it.notification }
+                .firstOrNull { it.channelId == NotificationChannelId.ONGOING_CALL }
+        }
         assertNull("silent call opens the call screen", notification.fullScreenIntent)
         check(
             notifications.activeNotifications.none {

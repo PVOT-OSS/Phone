@@ -72,13 +72,10 @@ object CallTransfer {
                         .createForPhoneAccountHandle(it)
                 }
                 ?.subscriptionId ?: SubscriptionManager.getDefaultSubscriptionId()
-        val config =
-            runCatching {
-                    context
-                        .getSystemService(CarrierConfigManager::class.java)
-                        .getConfigForSubId(subId)
-                }
-                .getOrNull()
+        val config = runCatching {
+            context.getSystemService(CarrierConfigManager::class.java).getConfigForSubId(subId)
+        }
+            .getOrNull()
         return config?.getBoolean(KEY_ALLOW_TRANSFER) == true
     }
 

@@ -199,11 +199,11 @@ class VideoCallTest {
         return InCall.waitForState(DialerCallState.ACTIVE) to far
     }
 
-    private fun waitForVideoState(far: FakeConnection, videoState: Int) =
-        CallTests.waitFor { if (far.videoState == videoState) true else null }
+    private fun waitForVideoState(far: FakeConnection, videoState: Int) = CallTests.waitFor {
+        if (far.videoState == videoState) true else null
+    }
 
-    private fun waitForSessionState(call: DialerCall, state: Int) =
-        CallTests.waitFor {
-            if (InCall.onMain { call.videoTech.sessionModificationState } == state) true else null
-        }
+    private fun waitForSessionState(call: DialerCall, state: Int) = CallTests.waitFor {
+        if (InCall.onMain { call.videoTech.sessionModificationState } == state) true else null
+    }
 }

@@ -160,8 +160,9 @@ class ScreeningTest {
         val since = System.currentTimeMillis()
         FakeCarrier.ring(context, spec)
         CallTests.waitForRinging().hangUpFromFarEnd()
-        val row =
-            CallTests.waitFor { CallTests.latestCall(context, checkNotNull(spec.number), since) }
+        val row = CallTests.waitFor {
+            CallTests.latestCall(context, checkNotNull(spec.number), since)
+        }
         assertEquals(CallLog.Calls.MISSED_TYPE, row.type)
         assertEquals(
             0L,

@@ -106,25 +106,23 @@ class FakeConnection(val spec: FakeCallSpec, val isIncoming: Boolean) : Connecti
     }
 
     /** The network shows [message] under [id] on the user's call screen. */
-    fun showDiagnosticMessage(id: Int, message: String) =
-        FakeCarrier.onMain {
-            sendConnectionEvent(
-                Call.EVENT_DISPLAY_DIAGNOSTIC_MESSAGE,
-                Bundle().apply {
-                    putInt(Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id)
-                    putCharSequence(Call.EXTRA_DIAGNOSTIC_MESSAGE, message)
-                },
-            )
-        }
+    fun showDiagnosticMessage(id: Int, message: String) = FakeCarrier.onMain {
+        sendConnectionEvent(
+            Call.EVENT_DISPLAY_DIAGNOSTIC_MESSAGE,
+            Bundle().apply {
+                putInt(Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id)
+                putCharSequence(Call.EXTRA_DIAGNOSTIC_MESSAGE, message)
+            },
+        )
+    }
 
     /** The network takes the message under [id] off the user's call screen. */
-    fun clearDiagnosticMessage(id: Int) =
-        FakeCarrier.onMain {
-            sendConnectionEvent(
-                Call.EVENT_CLEAR_DIAGNOSTIC_MESSAGE,
-                Bundle().apply { putInt(Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id) },
-            )
-        }
+    fun clearDiagnosticMessage(id: Int) = FakeCarrier.onMain {
+        sendConnectionEvent(
+            Call.EVENT_CLEAR_DIAGNOSTIC_MESSAGE,
+            Bundle().apply { putInt(Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id) },
+        )
+    }
 
     override fun onDisconnect() = end(DisconnectCause(DisconnectCause.LOCAL))
 
@@ -177,11 +175,10 @@ class FakeConnection(val spec: FakeCallSpec, val isIncoming: Boolean) : Connecti
     }
 
     /** The far end picks up an outgoing call; digits after a wait (;) then wait for the user. */
-    fun answerFromFarEnd() =
-        FakeCarrier.onMain {
-            setActive()
-            if (postDialDigits.isNotEmpty()) setPostDialWait(postDialDigits)
-        }
+    fun answerFromFarEnd() = FakeCarrier.onMain {
+        setActive()
+        if (postDialDigits.isNotEmpty()) setPostDialWait(postDialDigits)
+    }
 
     /** Starts the call with RTT on, as a network does for a call that was RTT from the start. */
     fun startRtt(stream: RttTextStream?) {
@@ -190,37 +187,33 @@ class FakeConnection(val spec: FakeCallSpec, val isIncoming: Boolean) : Connecti
     }
 
     /** The far end agrees to the user's request to switch to RTT. */
-    fun acceptRttRequest() =
-        FakeCarrier.onMain {
-            check(rttRequestedByUser) { "no RTT request" }
-            rttRequestedByUser = false
-            connectionProperties = connectionProperties or PROPERTY_IS_RTT
-            sendRttInitiationSuccess()
-        }
+    fun acceptRttRequest() = FakeCarrier.onMain {
+        check(rttRequestedByUser) { "no RTT request" }
+        rttRequestedByUser = false
+        connectionProperties = connectionProperties or PROPERTY_IS_RTT
+        sendRttInitiationSuccess()
+    }
 
     /** The far end turns the user's request to switch to RTT down. */
-    fun rejectRttRequest() =
-        FakeCarrier.onMain {
-            check(rttRequestedByUser) { "no RTT request" }
-            rttRequestedByUser = false
-            rttStream = null
-            sendRttInitiationFailure(RttModifyStatus.SESSION_MODIFY_REQUEST_REJECTED_BY_REMOTE)
-        }
+    fun rejectRttRequest() = FakeCarrier.onMain {
+        check(rttRequestedByUser) { "no RTT request" }
+        rttRequestedByUser = false
+        rttStream = null
+        sendRttInitiationFailure(RttModifyStatus.SESSION_MODIFY_REQUEST_REJECTED_BY_REMOTE)
+    }
 
     /** The far end asks the user to switch the call to RTT. */
-    fun requestRtt() =
-        FakeCarrier.onMain {
-            rttRequestAccepted = null
-            sendRemoteRttRequest()
-        }
+    fun requestRtt() = FakeCarrier.onMain {
+        rttRequestAccepted = null
+        sendRemoteRttRequest()
+    }
 
     /** The far end turns RTT off; the call carries on as a voice call. */
-    fun stopRttFromFarEnd() =
-        FakeCarrier.onMain {
-            rttStream = null
-            connectionProperties = connectionProperties and PROPERTY_IS_RTT.inv()
-            sendRttSessionRemotelyTerminated()
-        }
+    fun stopRttFromFarEnd() = FakeCarrier.onMain {
+        rttStream = null
+        connectionProperties = connectionProperties and PROPERTY_IS_RTT.inv()
+        sendRttSessionRemotelyTerminated()
+    }
 
     /** Whether the call still has RTT on, as the network sees it. */
     val isRtt: Boolean

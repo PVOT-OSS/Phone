@@ -73,26 +73,25 @@ constructor(
             observing = true
         }
         loadJob?.cancel()
-        loadJob =
-            viewModelScope.launch {
-                val sections =
-                    try {
-                        withContext(ioDispatcher) { loadContacts() }
-                    } catch (e: SecurityException) {
-                        LogUtil.e(
-                            "ContactsViewModel.refresh",
-                            "permission revoked while loading",
-                            e,
-                        )
-                        null
-                    }
-                _state.value =
-                    when {
-                        sections == null -> ContactsUiState.NeedsPermission
-                        sections.isEmpty() -> ContactsUiState.Empty
-                        else -> ContactsUiState.Loaded(sections)
-                    }
-            }
+        loadJob = viewModelScope.launch {
+            val sections =
+                try {
+                    withContext(ioDispatcher) { loadContacts() }
+                } catch (e: SecurityException) {
+                    LogUtil.e(
+                        "ContactsViewModel.refresh",
+                        "permission revoked while loading",
+                        e,
+                    )
+                    null
+                }
+            _state.value =
+                when {
+                    sections == null -> ContactsUiState.NeedsPermission
+                    sections.isEmpty() -> ContactsUiState.Empty
+                    else -> ContactsUiState.Loaded(sections)
+                }
+        }
     }
 
     override fun onCleared() {

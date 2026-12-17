@@ -34,17 +34,16 @@ class PhoneCallScreeningService : CallScreeningService() {
         val provider = IncomingCallFactsProvider(applicationContext)
         val hasActiveCall = CallList.getInstance().activeCall != null
         executor.execute {
-            val decision =
-                runCatching {
-                        ScreeningPolicy.decide(
-                            provider.factsFor(callDetails, hasActiveCall),
-                            settings::actionFor,
-                        )
-                    }
-                    .getOrElse {
-                        LogUtil.e(TAG, "screening failed, letting the call ring", it)
-                        ScreeningDecision(CategoryAction.RING, ScreeningReason.None)
-                    }
+            val decision = runCatching {
+                ScreeningPolicy.decide(
+                    provider.factsFor(callDetails, hasActiveCall),
+                    settings::actionFor,
+                )
+            }
+                .getOrElse {
+                    LogUtil.e(TAG, "screening failed, letting the call ring", it)
+                    ScreeningDecision(CategoryAction.RING, ScreeningReason.None)
+                }
             LogUtil.i(TAG, "action: %s, reason: %s", decision.action, decision.reason)
             respondToCall(callDetails, responseFor(decision.action))
         }

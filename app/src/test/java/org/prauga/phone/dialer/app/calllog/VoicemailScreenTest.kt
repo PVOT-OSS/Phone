@@ -137,20 +137,19 @@ class VoicemailScreenTest {
 
     private val actions = RecordingActions()
 
-    private fun show(header: VoicemailErrorMessage? = null) =
-        compose.setContent {
-            PhoneScreenTheme {
-                CallHistoryScreen(
-                    state = state,
-                    emptyMessage = R.string.call_log_voicemail_empty,
-                    showEmptyAction = false,
-                    actions = actions,
-                    header = header?.let { message -> { VoicemailStatusCard(message) } },
-                    voicemailPlayback = playback,
-                    selectable = true,
-                )
-            }
+    private fun show(header: VoicemailErrorMessage? = null) = compose.setContent {
+        PhoneScreenTheme {
+            CallHistoryScreen(
+                state = state,
+                emptyMessage = R.string.call_log_voicemail_empty,
+                showEmptyAction = false,
+                actions = actions,
+                header = header?.let { message -> { VoicemailStatusCard(message) } },
+                voicemailPlayback = playback,
+                selectable = true,
+            )
         }
+    }
 
     @Test
     fun thePlayButtonOpensTheRowAndPlays() {

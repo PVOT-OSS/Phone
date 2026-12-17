@@ -31,10 +31,9 @@ object InCall {
 
     fun waitForState(state: Int): DialerCall = CallTests.waitFor { callIn(state) }
 
-    fun waitForNoCalls() =
-        CallTests.waitFor {
-            if (onMain { CallList.getInstance().allCalls.isEmpty() }) true else null
-        }
+    fun waitForNoCalls() = CallTests.waitFor {
+        if (onMain { CallList.getInstance().allCalls.isEmpty() }) true else null
+    }
 
     /** Dials [number] on the fake carrier, as if the user had dialled it. */
     fun place(context: Context, number: String) {

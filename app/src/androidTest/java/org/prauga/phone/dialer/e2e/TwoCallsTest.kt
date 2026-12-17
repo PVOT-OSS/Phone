@@ -61,19 +61,17 @@ class TwoCallsTest {
         val active = InCall.waitForState(DialerCallState.ACTIVE)
 
         InCall.onMain { TelecomAdapter.getInstance().merge(active.id) }
-        val conference =
-            CallTests.waitFor {
-                InCall.onMain {
-                    CallList.getInstance().allCalls.firstOrNull {
-                        it.isConferenceCall && it.childCallIds.size == 2
-                    }
+        val conference = CallTests.waitFor {
+            InCall.onMain {
+                CallList.getInstance().allCalls.firstOrNull {
+                    it.isConferenceCall && it.childCallIds.size == 2
                 }
             }
+        }
 
-        val participant =
-            InCall.onMain {
-                checkNotNull(CallList.getInstance().getCallById(conference.childCallIds.first()))
-            }
+        val participant = InCall.onMain {
+            checkNotNull(CallList.getInstance().getCallById(conference.childCallIds.first()))
+        }
         InCall.onMain { participant.splitFromConference() }
         CallTests.waitFor {
             if (InCall.onMain { CallList.getInstance().allCalls.none { it.isConferenceCall } }) true
@@ -250,8 +248,9 @@ class TwoCallsTest {
         return first to second
     }
 
-    private fun waitForState(connection: FakeConnection, state: Int) =
-        CallTests.waitFor { connection.takeIf { it.state == state } }
+    private fun waitForState(connection: FakeConnection, state: Int) = CallTests.waitFor {
+        connection.takeIf { it.state == state }
+    }
 
     private companion object {
         const val EXTRA_ANSWERING_DROPS_FG_CALL = "android.telecom.extra.ANSWERING_DROPS_FG_CALL"

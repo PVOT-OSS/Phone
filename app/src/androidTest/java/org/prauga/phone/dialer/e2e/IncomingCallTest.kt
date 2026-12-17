@@ -60,12 +60,11 @@ class IncomingCallTest {
         FakeCarrier.ring(context, FakeCallSpec(number = number))
 
         CallTests.answerRingingCall()
-        val call =
-            CallTests.waitFor {
-                FakeCarrier.connections.firstOrNull()?.takeIf {
-                    it.state == Connection.STATE_ACTIVE
-                }
+        val call = CallTests.waitFor {
+            FakeCarrier.connections.firstOrNull()?.takeIf {
+                it.state == Connection.STATE_ACTIVE
             }
+        }
         call.hangUpFromFarEnd()
 
         InCall.waitForNoCalls()

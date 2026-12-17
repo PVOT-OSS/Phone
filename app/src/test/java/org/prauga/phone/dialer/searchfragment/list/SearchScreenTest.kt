@@ -94,8 +94,9 @@ class SearchScreenTest {
             SearchRow.Action("action_3", SearchAction.SEND_SMS, 3, "5550100"),
         )
 
-    private fun show(needsPermission: Boolean = false) =
-        compose.setContent { PhoneScreenTheme { SearchScreen(rows, needsPermission, actions) } }
+    private fun show(needsPermission: Boolean = false) = compose.setContent {
+        PhoneScreenTheme { SearchScreen(rows, needsPermission, actions) }
+    }
 
     @Test
     fun tappingANumberCallsIt() {

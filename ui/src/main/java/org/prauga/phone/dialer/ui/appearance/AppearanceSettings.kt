@@ -148,10 +148,9 @@ object AppearanceSettings {
         val state = remember(context) { mutableStateOf(current(context)) }
         DisposableEffect(context) {
             val prefs = prefs(context)
-            val listener =
-                SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-                    state.value = current(context)
-                }
+            val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+                state.value = current(context)
+            }
             prefs.registerOnSharedPreferenceChangeListener(listener)
             val observer =
                 object : ContentObserver(Handler(Looper.getMainLooper())) {

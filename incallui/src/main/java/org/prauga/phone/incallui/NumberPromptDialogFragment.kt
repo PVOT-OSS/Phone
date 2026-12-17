@@ -68,16 +68,15 @@ class NumberPromptDialogFragment : DialogFragment() {
             val uri = result.data?.data
             if (result.resultCode != Activity.RESULT_OK || uri == null)
                 return@registerForActivityResult
-            val picked =
-                runCatching {
-                        requireContext()
-                            .contentResolver
-                            .query(uri, arrayOf(Phone.NUMBER), null, null, null)
-                            ?.use { cursor ->
-                                if (cursor.moveToFirst()) cursor.getString(0) else null
-                            }
+            val picked = runCatching {
+                requireContext()
+                    .contentResolver
+                    .query(uri, arrayOf(Phone.NUMBER), null, null, null)
+                    ?.use { cursor ->
+                        if (cursor.moveToFirst()) cursor.getString(0) else null
                     }
-                    .getOrNull()
+            }
+                .getOrNull()
             if (!picked.isNullOrBlank()) number.value = picked
         }
 

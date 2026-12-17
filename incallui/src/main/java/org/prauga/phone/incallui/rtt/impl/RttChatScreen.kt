@@ -475,8 +475,7 @@ object RttChatHost {
         val compose =
             ComposeView(context).apply {
                 setViewCompositionStrategy(
-                    ViewCompositionStrategy
-                        .DisposeOnViewTreeLifecycleDestroyed
+                    ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
                 )
                 setContent {
                     PhoneScreenTheme {

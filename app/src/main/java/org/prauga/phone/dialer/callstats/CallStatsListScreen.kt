@@ -288,27 +288,15 @@ private fun StatsList(
 private fun ShareBar(details: CallStatsDetails, first: CallStatsDetails, byDuration: Boolean) {
     val ratio = value(details, byDuration) / value(first, byDuration)
     val full = value(details, byDuration)
-    val parts =
-        buildList {
-                add(
-                    Calls.INCOMING_TYPE to
-                        value(details, byDuration, Calls.INCOMING_TYPE) * ratio / full
-                )
-                add(
-                    Calls.OUTGOING_TYPE to
-                        value(details, byDuration, Calls.OUTGOING_TYPE) * ratio / full
-                )
-                if (!byDuration) {
-                    add(
-                        Calls.MISSED_TYPE to value(details, false, Calls.MISSED_TYPE) * ratio / full
-                    )
-                    add(
-                        Calls.BLOCKED_TYPE to
-                            value(details, false, Calls.BLOCKED_TYPE) * ratio / full
-                    )
-                }
-            }
-            .toMap()
+    val parts = buildList {
+        add(Calls.INCOMING_TYPE to value(details, byDuration, Calls.INCOMING_TYPE) * ratio / full)
+        add(Calls.OUTGOING_TYPE to value(details, byDuration, Calls.OUTGOING_TYPE) * ratio / full)
+        if (!byDuration) {
+            add(Calls.MISSED_TYPE to value(details, false, Calls.MISSED_TYPE) * ratio / full)
+            add(Calls.BLOCKED_TYPE to value(details, false, Calls.BLOCKED_TYPE) * ratio / full)
+        }
+    }
+        .toMap()
     PvotProportionBar(
         segments = segmentsOf(parts),
         // Lines up with the row's text, after its avatar.

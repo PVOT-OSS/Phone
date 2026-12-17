@@ -155,13 +155,13 @@ class CallComposerOptions(
                             return@execute
                         }
                         runCatching {
-                                telephony.uploadCallComposerPicture(
-                                    ByteArrayInputStream(bytes),
-                                    PICTURE_TYPE,
-                                    activity.mainExecutor,
-                                    receiver,
-                                )
-                            }
+                            telephony.uploadCallComposerPicture(
+                                ByteArrayInputStream(bytes),
+                                PICTURE_TYPE,
+                                activity.mainExecutor,
+                                receiver,
+                            )
+                        }
                             .onFailure {
                                 LogUtil.e("CallComposerOptions.upload", "can't upload", it)
                                 done(null)
