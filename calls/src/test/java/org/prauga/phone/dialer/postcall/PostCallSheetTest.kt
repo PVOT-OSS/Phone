@@ -21,6 +21,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.prauga.phone.calls.R
 import org.prauga.phone.dialer.ui.PhoneScreenTheme
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -88,7 +89,7 @@ class PostCallSheetTest {
         show()
         val context = ApplicationProvider.getApplicationContext<Context>()
         compose
-            .onNodeWithText(context.getString(org.prauga.phone.calls.R.string.post_call_message))
+            .onNodeWithText(context.getString(R.string.post_call_message))
             .assertExists()
         assertThat(dismissed).isFalse()
     }

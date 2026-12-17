@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import java.util.Locale
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
@@ -171,5 +172,5 @@ class VoicemailPlaybackState : VoicemailPlaybackPresenter.PlaybackView {
 internal fun formatClipTime(millis: Int): String {
     val totalSeconds = millis / 1000
     val minutes = (totalSeconds / 60).coerceAtMost(99)
-    return String.format(java.util.Locale.ROOT, "%02d:%02d", minutes, totalSeconds % 60)
+    return String.format(Locale.ROOT, "%02d:%02d", minutes, totalSeconds % 60)
 }

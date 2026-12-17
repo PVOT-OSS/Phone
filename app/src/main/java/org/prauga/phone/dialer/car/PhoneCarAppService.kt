@@ -17,6 +17,7 @@ import android.telephony.PhoneNumberUtils
 import androidx.car.app.CarAppService
 import androidx.car.app.CarContext
 import androidx.car.app.CarToast
+import androidx.car.app.R as CarR
 import androidx.car.app.Screen
 import androidx.car.app.Session
 import androidx.car.app.model.Action
@@ -45,7 +46,7 @@ class PhoneCarAppService : CarAppService() {
             HostValidator.ALLOW_ALL_HOSTS_VALIDATOR
         } else {
             HostValidator.Builder(applicationContext)
-                .addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample)
+                .addAllowedHosts(CarR.array.hosts_allowlist_sample)
                 .build()
         }
 

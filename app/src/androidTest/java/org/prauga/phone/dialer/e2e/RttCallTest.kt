@@ -10,6 +10,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import java.util.regex.Pattern
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -183,7 +184,7 @@ class RttCallTest {
                 ?.let(context::getString)
         val selector =
             if (label != null) By.text(label)
-            else By.res(java.util.regex.Pattern.compile("(.*:id/)?$id"))
+            else By.res(Pattern.compile("(.*:id/)?$id"))
         return checkNotNull(
             deviceRule.device.wait(Until.findObject(selector), CallTests.TIMEOUT_MILLIS)
         ) {

@@ -5,10 +5,17 @@
 
 package org.prauga.phone.incallui.rtt.impl
 
+import android.content.Context
 import android.telecom.CallAudioState
+import android.text.InputType
 import android.text.format.DateUtils
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.FrameLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +51,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -61,6 +70,7 @@ import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlinx.coroutines.delay
 import org.prauga.phone.dialer.ui.ContactAvatar
+import org.prauga.phone.dialer.ui.PhoneScreenTheme
 import org.prauga.phone.dialer.ui.TestTags
 import org.prauga.phone.incallui.R
 import org.prauga.phone.incallui.audioroute.audioRoutesOf
@@ -444,56 +454,56 @@ private val AvatarSize = PvotLetterTileDefaults.Size * 0.75f
 object RttChatHost {
     /** The chat's text field: borderless, one line, sending on the keyboard's action key. */
     @JvmStatic
-    fun createInput(context: android.content.Context): EditText =
+    fun createInput(context: Context): EditText =
         EditText(context).apply {
             id = R.id.rtt_chat_input
             background = null
             setHint(R.string.rtt_input_hint)
-            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
-            inputType = android.text.InputType.TYPE_CLASS_TEXT
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16f)
+            imeOptions = EditorInfo.IME_ACTION_SEND
+            inputType = InputType.TYPE_CLASS_TEXT
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         }
 
     @JvmStatic
     fun createView(
-        context: android.content.Context,
+        context: Context,
         state: RttChatUiState,
         messages: RttChatMessages,
         input: EditText,
         actions: RttChatActions,
-    ): android.view.View {
+    ): View {
         val compose =
-            androidx.compose.ui.platform.ComposeView(context).apply {
+            ComposeView(context).apply {
                 setViewCompositionStrategy(
-                    androidx.compose.ui.platform.ViewCompositionStrategy
+                    ViewCompositionStrategy
                         .DisposeOnViewTreeLifecycleDestroyed
                 )
                 setContent {
-                    org.prauga.phone.dialer.ui.PhoneScreenTheme {
+                    PhoneScreenTheme {
                         RttChatScreen(state, messages, input, actions)
                     }
                 }
             }
         val dialpad =
-            android.widget.FrameLayout(context).apply {
+            FrameLayout(context).apply {
                 id = R.id.incall_dialpad_container
                 clipChildren = false
                 clipToPadding = false
             }
-        return android.widget.FrameLayout(context).apply {
+        return FrameLayout(context).apply {
             addView(
                 compose,
-                android.widget.FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT,
                 ),
             )
             addView(
                 dialpad,
-                android.widget.FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
-                    android.view.Gravity.BOTTOM,
+                    Gravity.BOTTOM,
                 ),
             )
         }

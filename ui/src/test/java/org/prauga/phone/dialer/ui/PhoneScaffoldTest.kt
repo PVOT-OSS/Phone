@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -45,7 +46,7 @@ class PhoneScaffoldTest {
 
     @get:Rule val compose = createComposeRule()
 
-    private fun show(content: @androidx.compose.runtime.Composable () -> Unit) {
+    private fun show(content: @Composable () -> Unit) {
         compose.setContent {
             PhoneScreenTheme {
                 CompositionLocalProvider(

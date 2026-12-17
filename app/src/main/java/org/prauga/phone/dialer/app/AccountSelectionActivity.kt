@@ -18,6 +18,7 @@ package org.prauga.phone.dialer.app
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.telecom.PhoneAccount
 import android.telecom.PhoneAccountHandle
@@ -124,7 +125,7 @@ internal data class CallingAccount(
     val handle: PhoneAccountHandle,
     val label: String,
     val number: String?,
-    val icon: android.graphics.Bitmap?,
+    val icon: Bitmap?,
 ) {
     companion object {
         fun of(context: Context, account: PhoneAccount) =

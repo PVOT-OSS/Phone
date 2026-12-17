@@ -35,6 +35,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.google.common.truth.Truth.assertThat
 import com.prauga.pvot.designsystem.theme.PvotSpacing
+import java.lang.Boolean as JavaBoolean
 import java.lang.reflect.Proxy
 import org.junit.Rule
 import org.junit.Test
@@ -74,7 +75,7 @@ class InCallScreenTest {
             calls +=
                 listOf(method.name).plus(args?.map { it.toString() }.orEmpty()).joinToString(" ")
             when (method.returnType) {
-                java.lang.Boolean.TYPE -> false
+                JavaBoolean.TYPE -> false
                 CallAudioState::class.java ->
                     CallAudioState(
                         false,

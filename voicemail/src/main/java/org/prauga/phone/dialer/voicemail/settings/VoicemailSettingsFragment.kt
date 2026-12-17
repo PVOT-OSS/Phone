@@ -20,6 +20,7 @@ package org.prauga.phone.dialer.voicemail.settings
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.provider.Settings
 import android.telecom.PhoneAccountHandle
 import android.telephony.TelephonyManager
@@ -59,7 +60,7 @@ class VoicemailSettingsFragment :
     private lateinit var voicemailClient: VoicemailClient
     private var state by mutableStateOf<VoicemailSettingsState?>(null)
 
-    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         phoneAccountHandle =
             checkNotNull(

@@ -208,7 +208,7 @@ private fun CallAvatar(state: ContactGridState, size: Dp, modifier: Modifier) {
 fun ContactGrid(
     state: ContactGridState,
     modifier: Modifier = Modifier,
-    avatarSize: androidx.compose.ui.unit.Dp = 96.dp,
+    avatarSize: Dp = 96.dp,
 ) {
     Column(
         modifier = modifier.fillMaxWidth().testTag(TestTags.CONTACT_GRID),

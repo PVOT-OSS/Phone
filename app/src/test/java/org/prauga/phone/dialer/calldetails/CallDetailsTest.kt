@@ -6,6 +6,7 @@
 package org.prauga.phone.dialer.calldetails
 
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.provider.CallLog.Calls
 import android.telecom.PhoneAccount
@@ -53,7 +54,7 @@ class CallDetailsTest {
 
     @get:Rule val compose = createComposeRule()
 
-    private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+    private val context = ApplicationProvider.getApplicationContext<Context>()
 
     // Call times show in the device's zone; pin it so the screenshots match on any machine.
     private val zone = TimeZone.getDefault()

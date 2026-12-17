@@ -7,6 +7,7 @@ package org.prauga.phone.dialer.app.calllog
 
 import android.content.Context
 import android.content.res.Resources
+import android.provider.BlockedNumberContract
 import android.provider.CallLog.Calls
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.telecom.PhoneAccount
@@ -104,7 +105,7 @@ class CallLogRowResolver(
     private val canBlockNumbers: Boolean by lazy {
         try {
             TelecomUtil.isDefaultDialer(context) &&
-                android.provider.BlockedNumberContract.canCurrentUserBlockNumbers(context)
+                BlockedNumberContract.canCurrentUserBlockNumbers(context)
         } catch (e: SecurityException) {
             false
         }

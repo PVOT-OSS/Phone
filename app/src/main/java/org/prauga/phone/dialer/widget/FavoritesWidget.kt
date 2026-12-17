@@ -19,6 +19,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalContext
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -222,5 +223,5 @@ class FavoritesWidgetReceiver : GlanceAppWidgetReceiver() {
 
 /** Reads a string without a Compose resource API, which Glance does not have. */
 private object LocalContextCompat {
-    @Composable fun string(id: Int): String = androidx.glance.LocalContext.current.getString(id)
+    @Composable fun string(id: Int): String = LocalContext.current.getString(id)
 }

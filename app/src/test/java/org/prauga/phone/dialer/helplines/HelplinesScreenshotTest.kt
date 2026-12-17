@@ -5,6 +5,7 @@
 
 package org.prauga.phone.dialer.helplines
 
+import android.content.Context
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
@@ -48,7 +49,7 @@ class HelplinesScreenshotTest {
 
     private fun screenshot(name: String?) {
         val resources =
-            ApplicationProvider.getApplicationContext<android.content.Context>().resources
+            ApplicationProvider.getApplicationContext<Context>().resources
         val items =
             listOf(
                 Item().apply {

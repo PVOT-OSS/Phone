@@ -20,6 +20,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.prauga.phone.dialer.phonenumbercache.ContactInfo
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -98,7 +99,7 @@ class CallStatsListTest {
             CallStatsDetails(number, Calls.PRESENTATION_ALLOWED, "", null, null, "US", null, 0)
         details.addTimeOrMissed(Calls.INCOMING_TYPE, inSeconds)
         repeat(outCalls) { details.addTimeOrMissed(Calls.OUTGOING_TYPE, 0) }
-        return CallStatsEntry(org.prauga.phone.dialer.phonenumbercache.ContactInfo(), details)
+        return CallStatsEntry(ContactInfo(), details)
     }
 
     private var permitted = true

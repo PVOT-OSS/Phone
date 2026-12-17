@@ -12,6 +12,7 @@ import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -96,7 +97,7 @@ internal fun ReminderDelayDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.callback_reminder_dialog_title, name),
         icon = {
-            androidx.compose.material3.Icon(
+            Icon(
                 painterResource(R.drawable.ic_bell),
                 contentDescription = null,
             )

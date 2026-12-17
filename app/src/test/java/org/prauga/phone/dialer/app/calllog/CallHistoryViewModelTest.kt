@@ -6,6 +6,7 @@
 package org.prauga.phone.dialer.app.calllog
 
 import android.app.Application
+import android.provider.CallLog.Calls
 import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
@@ -110,9 +111,9 @@ class CallHistoryViewModelTest {
 
     @Test
     fun loadsTheRequestedCallType() {
-        val vm = viewModel(callType = android.provider.CallLog.Calls.MISSED_TYPE)
+        val vm = viewModel(callType = Calls.MISSED_TYPE)
         assertThat(repository.loadedTypes)
-            .containsExactly(android.provider.CallLog.Calls.MISSED_TYPE)
+            .containsExactly(Calls.MISSED_TYPE)
         assertThat(vm.loaded.groups).containsExactly(ada, bea).inOrder()
     }
 

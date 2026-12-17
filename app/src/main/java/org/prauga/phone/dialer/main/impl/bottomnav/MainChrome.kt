@@ -55,6 +55,7 @@ import org.prauga.phone.dialer.ui.PhoneTheme
 import org.prauga.phone.dialer.ui.TestTags
 import org.prauga.phone.dialer.ui.WindowBackdrop
 import org.prauga.phone.dialer.ui.appearance.AppearanceSettings
+import org.prauga.phone.ui.R as UiR
 
 /** Puts the Compose nav bar into the main screen's view layout. */
 object MainChrome {
@@ -75,7 +76,7 @@ object MainChrome {
             ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
         )
         // A wide window has the rail at the start, and the snackbars in their own view beside it.
-        if (navBarView.resources.getBoolean(org.prauga.phone.ui.R.bool.main_nav_rail)) {
+        if (navBarView.resources.getBoolean(UiR.bool.main_nav_rail)) {
             navBarView.setChromeContent { MainNavRail(navBar, actions) }
             val snackbarView = navBarView.rootView.findViewById<ComposeView>(R.id.main_snackbars)
             snackbarView?.setViewCompositionStrategy(

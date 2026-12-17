@@ -43,6 +43,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -231,14 +232,14 @@ class AnswerFragment :
 
     private fun compose(
         context: Context,
-        content: @androidx.compose.runtime.Composable () -> Unit,
+        content: @Composable () -> Unit,
     ) =
         ComposeView(context).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent { PhoneScreenTheme(fillBackground = false) { content() } }
         }
 
-    @androidx.compose.runtime.Composable
+    @Composable
     private fun Header(grid: ContactGridState) {
         // The header rises and fades in on arrival, once per incoming call.
         val entry = remember { Animatable(if (hasAnimatedEntry) 1f else 0f) }
@@ -765,7 +766,7 @@ class AnswerFragment :
  * What the caller sent with call composer: the Important badge for an urgent call, the note and the
  * picture.
  */
-@androidx.compose.runtime.Composable
+@Composable
 private fun CallerData(data: MultimediaData) {
     Column(
         Modifier.padding(horizontal = PvotSpacing.L, vertical = PvotSpacing.M),

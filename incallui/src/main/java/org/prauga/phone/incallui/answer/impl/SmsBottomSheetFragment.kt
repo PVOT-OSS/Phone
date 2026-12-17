@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.google.android.material.R as MaterialR
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.prauga.pvot.designsystem.components.PvotBottomSheetDefaults
 import com.prauga.pvot.designsystem.components.PvotSheetItem
@@ -165,7 +166,7 @@ class SmsBottomSheetFragment : BottomSheetDialogFragment() {
         super.onStart()
         // The Compose sheet draws its own rounded surface.
         dialog
-            ?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.findViewById<View>(MaterialR.id.design_bottom_sheet)
             ?.setBackgroundColor(Color.TRANSPARENT)
     }
 

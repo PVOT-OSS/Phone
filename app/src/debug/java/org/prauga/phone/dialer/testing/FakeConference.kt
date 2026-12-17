@@ -5,10 +5,12 @@
 
 package org.prauga.phone.dialer.testing
 
+import android.net.Uri
 import android.telecom.Conference
 import android.telecom.Connection
 import android.telecom.DisconnectCause
 import android.telecom.PhoneAccountHandle
+import java.util.concurrent.CopyOnWriteArrayList
 
 /** A conference the fake carrier hosts when the user merges its calls. */
 class FakeConference(account: PhoneAccountHandle) : Conference(account) {
@@ -22,7 +24,7 @@ class FakeConference(account: PhoneAccountHandle) : Conference(account) {
     }
 
     /** Numbers the user added straight to the conference, in order. */
-    val addedParticipants = java.util.concurrent.CopyOnWriteArrayList<android.net.Uri>()
+    val addedParticipants = CopyOnWriteArrayList<Uri>()
 
     /** Lets the user add people straight to the conference, as a network-hosted one does. */
     fun acceptParticipants() =
@@ -30,7 +32,7 @@ class FakeConference(account: PhoneAccountHandle) : Conference(account) {
             connectionCapabilities = connectionCapabilities or Connection.CAPABILITY_ADD_PARTICIPANT
         }
 
-    override fun onAddConferenceParticipants(participants: List<android.net.Uri>) {
+    override fun onAddConferenceParticipants(participants: List<Uri>) {
         addedParticipants += participants
     }
 

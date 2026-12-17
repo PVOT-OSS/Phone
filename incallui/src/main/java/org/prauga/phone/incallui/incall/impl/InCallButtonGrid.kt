@@ -6,6 +6,7 @@
 package org.prauga.phone.incallui.incall.impl
 
 import android.content.Context
+import android.view.View
 import androidx.annotation.DrawableRes
 import androidx.collection.ArraySet
 import androidx.compose.animation.AnimatedVisibility
@@ -112,7 +113,7 @@ class InCallButtonSlots(context: Context) {
         val placement = chooser.getButtonPlacement(BUTTON_COUNT, allowed, disabled)
         for (i in 0 until BUTTON_COUNT) {
             if (i >= placement.size) {
-                buttons[i].setVisibility(android.view.View.INVISIBLE)
+                buttons[i].setVisibility(View.INVISIBLE)
                 ids[i] = NO_BUTTON
                 continue
             }

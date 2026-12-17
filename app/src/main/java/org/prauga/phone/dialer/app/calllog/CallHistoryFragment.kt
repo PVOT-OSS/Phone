@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -262,7 +263,7 @@ class CallHistoryFragment : Fragment() {
 }
 
 /** The labels of [filters]' tabs, in their order. */
-@androidx.compose.runtime.Composable
+@Composable
 internal fun recentsFilterLabels(
     filters: List<CallLogFilter> = CallLogFilter.entries
 ): List<String> =

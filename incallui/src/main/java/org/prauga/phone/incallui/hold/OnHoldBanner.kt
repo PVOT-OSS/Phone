@@ -5,9 +5,11 @@
 
 package org.prauga.phone.incallui.hold
 
+import android.content.Context
 import android.telephony.PhoneNumberUtils
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +24,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,6 +35,7 @@ import com.prauga.pvot.designsystem.components.pvotGlassSurface
 import com.prauga.pvot.designsystem.effects.LocalPvotGlassBackdrop
 import com.prauga.pvot.designsystem.effects.PvotGlassDefaults
 import com.prauga.pvot.designsystem.theme.PvotSpacing
+import org.prauga.phone.dialer.ui.PhoneScreenTheme
 import org.prauga.phone.dialer.ui.TestTags
 import org.prauga.phone.incallui.R
 import org.prauga.phone.incallui.incall.protocol.SecondaryInfo
@@ -111,14 +116,14 @@ fun OnHoldBanner(info: SecondaryInfo, modifier: Modifier = Modifier) {
 /** Builds the on-hold banner as a view, for screens that still place it as a fragment. */
 object OnHoldBannerHost {
     @JvmStatic
-    fun create(context: android.content.Context, info: SecondaryInfo): android.view.View =
-        androidx.compose.ui.platform.ComposeView(context).apply {
+    fun create(context: Context, info: SecondaryInfo): View =
+        ComposeView(context).apply {
             setViewCompositionStrategy(
-                androidx.compose.ui.platform.ViewCompositionStrategy
+                ViewCompositionStrategy
                     .DisposeOnViewTreeLifecycleDestroyed
             )
             setContent {
-                org.prauga.phone.dialer.ui.PhoneScreenTheme(fillBackground = false) {
+                PhoneScreenTheme(fillBackground = false) {
                     OnHoldBanner(
                         info,
                         Modifier.padding(horizontal = PvotSpacing.L, vertical = PvotSpacing.XS),

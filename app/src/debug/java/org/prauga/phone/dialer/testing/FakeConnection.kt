@@ -7,6 +7,7 @@ package org.prauga.phone.dialer.testing
 
 import android.net.Uri
 import android.os.Bundle
+import android.telecom.Call
 import android.telecom.Connection
 import android.telecom.Connection.RttModifyStatus
 import android.telecom.Connection.RttTextStream
@@ -108,10 +109,10 @@ class FakeConnection(val spec: FakeCallSpec, val isIncoming: Boolean) : Connecti
     fun showDiagnosticMessage(id: Int, message: String) =
         FakeCarrier.onMain {
             sendConnectionEvent(
-                android.telecom.Call.EVENT_DISPLAY_DIAGNOSTIC_MESSAGE,
+                Call.EVENT_DISPLAY_DIAGNOSTIC_MESSAGE,
                 Bundle().apply {
-                    putInt(android.telecom.Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id)
-                    putCharSequence(android.telecom.Call.EXTRA_DIAGNOSTIC_MESSAGE, message)
+                    putInt(Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id)
+                    putCharSequence(Call.EXTRA_DIAGNOSTIC_MESSAGE, message)
                 },
             )
         }
@@ -120,8 +121,8 @@ class FakeConnection(val spec: FakeCallSpec, val isIncoming: Boolean) : Connecti
     fun clearDiagnosticMessage(id: Int) =
         FakeCarrier.onMain {
             sendConnectionEvent(
-                android.telecom.Call.EVENT_CLEAR_DIAGNOSTIC_MESSAGE,
-                Bundle().apply { putInt(android.telecom.Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id) },
+                Call.EVENT_CLEAR_DIAGNOSTIC_MESSAGE,
+                Bundle().apply { putInt(Call.EXTRA_DIAGNOSTIC_MESSAGE_ID, id) },
             )
         }
 

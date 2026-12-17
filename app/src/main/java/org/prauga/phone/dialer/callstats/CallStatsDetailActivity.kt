@@ -18,6 +18,7 @@
 
 package org.prauga.phone.dialer.callstats
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.CallLog.Calls
@@ -189,7 +190,7 @@ internal data class CallStatsHeader(
 ) {
     companion object {
         fun from(
-            context: android.content.Context,
+            context: Context,
             details: CallStatsDetails,
             isBusiness: Boolean,
         ): CallStatsHeader {
