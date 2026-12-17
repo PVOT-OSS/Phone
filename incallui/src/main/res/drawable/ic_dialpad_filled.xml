@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Tabler Icons "dialpad (filled)" (MIT License, Copyright (c) 2020-2026 Paweł Kuna), https://tabler.io/icons, as ten dots
+  SPDX-FileCopyrightText: 2020-2026 Paweł Kuna
+  SPDX-License-Identifier: MIT
+  Tabler Icons "dialpad (filled)", https://tabler.io/icons, as ten dots
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
