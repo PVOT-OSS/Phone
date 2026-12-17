@@ -51,4 +51,6 @@ include(":calls")
 
 include(":incallui")
 
+include(":quality:konsist")
+
 if (file("PvotLib/settings.gradle.kts").exists()) includeBuild("PvotLib")
