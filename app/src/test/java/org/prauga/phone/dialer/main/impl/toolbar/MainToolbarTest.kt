@@ -78,7 +78,10 @@ class MainToolbarTest {
 
     private fun show() {
         compose.runOnUiThread {
-            toolbar = MainToolbar(compose.activity).also { it.setSearchBarListener(listener) }
+            toolbar =
+                MainToolbar(compose.activity).apply {
+                    setSearchBarListener(this@MainToolbarTest.listener)
+                }
             // Laid out as the main screen lays it out: full width, its own height, on a dark
             // window.
             val window =

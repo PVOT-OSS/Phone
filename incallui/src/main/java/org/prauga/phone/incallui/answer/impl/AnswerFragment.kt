@@ -608,8 +608,8 @@ class AnswerFragment :
         LogUtil.i("AnswerFragment.showMessageMenu", "Show sms menu.")
         if (context == null || isDetached || childFragmentManager.isDestroyed) return
         textResponsesFragment =
-            SmsBottomSheetFragment.newInstance(textResponses, canForwardCall()).also {
-                it.show(childFragmentManager, null)
+            SmsBottomSheetFragment.newInstance(textResponses, canForwardCall()).apply {
+                show(this@AnswerFragment.childFragmentManager, null)
             }
         TelecomUtil.silenceRinger(context)
     }
@@ -655,8 +655,8 @@ class AnswerFragment :
 
     private fun showCustomSmsDialog() {
         createCustomSmsDialogFragment =
-            CreateCustomSmsDialogFragment.newInstance().also {
-                it.showNow(childFragmentManager, null)
+            CreateCustomSmsDialogFragment.newInstance().apply {
+                showNow(this@AnswerFragment.childFragmentManager, null)
             }
     }
 

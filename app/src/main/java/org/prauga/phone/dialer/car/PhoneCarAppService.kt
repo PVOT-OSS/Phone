@@ -169,7 +169,7 @@ private class PhoneCarScreen(carContext: CarContext) : Screen(carContext) {
             carContext
                 .getSystemService(TelecomManager::class.java)
                 .placeCall(Uri.fromParts(PhoneAccount.SCHEME_TEL, number, null), null)
-        } catch (e: SecurityException) {
+        } catch (expected: SecurityException) {
             CarToast.makeText(carContext, R.string.car_cannot_call, CarToast.LENGTH_LONG).show()
         }
     }
@@ -205,8 +205,7 @@ internal object CarCallLists {
                     if (!seen.add(c.getString(2)?.takeIf { it.isNotEmpty() } ?: number)) continue
                     val formatted = PhoneNumberUtils.formatNumber(number, null) ?: number
                     val name = c.getString(1)?.takeIf { it.isNotBlank() }
-                    out +=
-                        CarEntry(name ?: formatted, if (name != null) formatted else null, number)
+                    out += CarEntry(name ?: formatted, name?.let { formatted }, number)
                 }
             }
         return out

@@ -117,7 +117,7 @@ class CallSubjectDialog : ComponentActivity() {
         val contactUri = BundleCompat.getParcelable(args, ARG_CONTACT_URI, Uri::class.java)
 
         val photoUri = BundleCompat.getParcelable(args, ARG_PHOTO_URI, Uri::class.java)
-        val composer = CallComposerOptions(this, account).also { it.restore(savedInstanceState) }
+        val composer = CallComposerOptions(this, account).apply { restore(savedInstanceState) }
         this.composer = composer
 
         setPvotContent {

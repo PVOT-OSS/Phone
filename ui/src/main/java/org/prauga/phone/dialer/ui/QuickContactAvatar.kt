@@ -108,7 +108,6 @@ fun QuickContactAvatar(
         size = size,
         // Only a picture that opens Quick Contact is announced; otherwise it is decoration.
         contentDescription =
-            if (contactUri != null) stringResource(R.string.description_quick_contact_for, name)
-            else null,
+            contactUri?.let { stringResource(R.string.description_quick_contact_for, name) },
     )
 }

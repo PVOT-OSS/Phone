@@ -106,7 +106,7 @@ class CallLogRowResolver(
         try {
             TelecomUtil.isDefaultDialer(context) &&
                 BlockedNumberContract.canCurrentUserBlockNumbers(context)
-        } catch (e: SecurityException) {
+        } catch (expected: SecurityException) {
             false
         }
     }
@@ -177,7 +177,7 @@ class CallLogRowResolver(
             titleIsNumber = preferredName.isNullOrEmpty() && !isEmergencyName,
             details = detailText(group, details),
             accountLabel = accountLabel,
-            accountColor = if (accountLabel != null) color else null,
+            accountColor = accountLabel?.let { color },
             displayNumber = displayNumber,
             numberType = numberType(details),
             accountHandle = accountHandle,
