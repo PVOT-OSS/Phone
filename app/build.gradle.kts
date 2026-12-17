@@ -11,7 +11,20 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.protobuf)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.dependency.guard)
 }
+
+dependencyGuard {
+    configuration("userReleaseRuntimeClasspath") { tree = true }
+    configuration("systemReleaseRuntimeClasspath") { tree = true }
+}
+
+// The baselines record PvotLib from Maven; a source build in PvotLib/ resolves differently.
+val pvotLibFromSource = rootProject.file("PvotLib/settings.gradle.kts").exists()
+
+tasks
+    .matching { it.name.startsWith("dependencyGuard") || it.name.startsWith("dependencyTreeDiff") }
+    .configureEach { enabled = !pvotLibFromSource }
 
 /**
  * The release signing key, from keystore.properties at the project root (not in git) or from the
