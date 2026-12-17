@@ -60,11 +60,11 @@ class AppearanceSettingsFragment : SettingsComposeFragment() {
 
 /** The appearance settings, as a list. */
 @Composable
-fun AppearanceSettingsList() {
+fun AppearanceSettingsList(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val appearance by AppearanceSettings.rememberAppearance()
     val max = PvotGlassDefaults.maxIntensity()
-    SettingsList {
+    SettingsList(modifier) {
         item(key = "colors") {
             SettingsGroup(title = stringResource(R.string.appearance_colors_title)) {
                 PvotSwitchRow(
@@ -177,7 +177,7 @@ private fun GlassPreview() {
 
 /** Stand-in list rows for the preview's glass to refract: a letter tile and two lines each. */
 @Composable
-private fun PreviewRows(modifier: Modifier) {
+private fun PreviewRows(modifier: Modifier = Modifier) {
     val line = MaterialTheme.colorScheme.surfaceContainerHighest
     Column(
         modifier =

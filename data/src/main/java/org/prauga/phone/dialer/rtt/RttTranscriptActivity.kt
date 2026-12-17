@@ -149,18 +149,20 @@ fun RttTranscriptScreen(
     photoInfo: PhotoInfo,
     messages: List<RttTranscriptMessage>,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val fullDateAt = firstPositionToShowTimestamp(messages)
     val listState = rememberLazyListState()
     PhoneScaffold(
+        modifier = modifier,
         topBar = {
             PvotTopBar(
                 title = title,
                 onBack = onBack,
                 compact = rememberPvotTopBarCompact(listState),
             )
-        }
+        },
     ) { padding ->
         PvotScreen(
             modifier = Modifier.fillMaxSize().testTag(TestTags.RTT_TRANSCRIPT),

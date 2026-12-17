@@ -24,8 +24,8 @@ import com.prauga.pvot.designsystem.theme.PvotSpacing
 fun PvotDialogCheckboxRow(
     label: String,
     checked: Boolean,
-    modifier: Modifier = Modifier,
     onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier =

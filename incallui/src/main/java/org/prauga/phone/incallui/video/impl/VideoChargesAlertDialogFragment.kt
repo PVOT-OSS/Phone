@@ -93,9 +93,11 @@ class VideoChargesAlertDialogFragment : DialogFragment() {
                     )
                 ),
             ) {
-                PvotDialogCheckboxRow(context.getString(R.string.do_not_show_again), doNotShow) {
-                    doNotShow = it
-                }
+                PvotDialogCheckboxRow(
+                    context.getString(R.string.do_not_show_again),
+                    doNotShow,
+                    onCheckedChange = { doNotShow = it },
+                )
             }
         }
 

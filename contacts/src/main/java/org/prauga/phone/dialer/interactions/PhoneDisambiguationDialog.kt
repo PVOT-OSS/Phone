@@ -63,9 +63,11 @@ object PhoneDisambiguationDialog {
                             )
                         }
                     }
-                    PvotDialogCheckboxRow(context.getString(R.string.make_primary), setPrimary) {
-                        setPrimary = it
-                    }
+                    PvotDialogCheckboxRow(
+                        context.getString(R.string.make_primary),
+                        setPrimary,
+                        onCheckedChange = { setPrimary = it },
+                    )
                 }
             }
         return dialog

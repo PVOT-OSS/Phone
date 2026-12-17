@@ -324,10 +324,10 @@ private fun FavoriteTile(
     item: SpeedDialUiItem,
     lifted: Boolean,
     overRemove: Boolean,
-    modifier: Modifier,
     gestures: (MutableInteractionSource) -> Modifier,
     onTapForAccessibility: () -> Unit,
     onLongPressForAccessibility: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val source = remember { MutableInteractionSource() }
     val scale by

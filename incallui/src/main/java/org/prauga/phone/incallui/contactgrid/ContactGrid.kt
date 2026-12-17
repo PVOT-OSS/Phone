@@ -51,7 +51,7 @@ import org.prauga.phone.incallui.R
  * business and a conference show their icon when there is no photo.
  */
 @Composable
-private fun CallAvatar(state: ContactGridState, size: Dp, modifier: Modifier) {
+private fun CallAvatar(state: ContactGridState, size: Dp, modifier: Modifier = Modifier) {
     val type = state.contactType
     val icon =
         when (type) {

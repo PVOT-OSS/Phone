@@ -268,9 +268,11 @@ class SelectPhoneAccountDialogFragment : DialogFragment() {
                             }
                         }
                         if (setDefaultLabel != null) {
-                            PvotDialogCheckboxRow(setDefaultLabel, isDefaultChecked.value) {
-                                isDefaultChecked.value = it
-                            }
+                            PvotDialogCheckboxRow(
+                                setDefaultLabel,
+                                isDefaultChecked.value,
+                                onCheckedChange = { isDefaultChecked.value = it },
+                            )
                         }
                     }
                 }

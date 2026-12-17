@@ -32,8 +32,8 @@ import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
  */
 @Composable
 fun PhoneScaffold(
-    background: PhoneBackground = PhoneBackground.Plain,
     modifier: Modifier = Modifier,
+    background: PhoneBackground = PhoneBackground.Plain,
     backdrop: PvotGlassBackdrop = rememberPvotGlassBackdrop(),
     topBar: @Composable () -> Unit = {},
     navBar: @Composable () -> Unit = {},

@@ -40,9 +40,9 @@ class ScreeningSettingsFragment : SettingsComposeFragment() {
 
 /** One row per [CallerCategory] and a closing note, reading and writing [settings]. */
 @Composable
-fun ScreeningSettingsList(settings: ScreeningSettings) {
+fun ScreeningSettingsList(settings: ScreeningSettings, modifier: Modifier = Modifier) {
     val actions = CategoryAction.entries.map { Choice(it, stringResource(labelOf(it))) }
-    SettingsList {
+    SettingsList(modifier) {
         item(key = "categories") {
             SettingsGroup {
                 for (category in CallerCategory.entries) {

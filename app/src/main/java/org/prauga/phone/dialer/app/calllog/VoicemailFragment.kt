@@ -89,7 +89,7 @@ class VoicemailFragment : Fragment() {
                         onShowDialpad = {},
                         onMissedCallRead = { listener()?.updateTabUnreadCounts() },
                         voicemail = VoicemailParts(presenter, playbackState, statusMessage),
-                        onSelectionModeChanged = { enabled, exit ->
+                        onSelectionModeChange = { enabled, exit ->
                             listener()?.onSelectionModeChanged(enabled, exit)
                         },
                     )

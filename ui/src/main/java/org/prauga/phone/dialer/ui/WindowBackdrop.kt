@@ -48,6 +48,7 @@ import com.prauga.pvot.designsystem.effects.rememberPvotGlassBackdrop
 fun WindowBackdrop(
     behind: View? = null,
     backgroundKey: Any? = null,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     val backdrop = rememberPvotGlassBackdrop()
@@ -64,7 +65,7 @@ fun WindowBackdrop(
             onDispose { behind.viewTreeObserver.removeOnGlobalLayoutListener(listener) }
         }
     }
-    Box(Modifier.onGloballyPositioned { inWindow = it.positionInWindow() }) {
+    Box(modifier.onGloballyPositioned { inWindow = it.positionInWindow() }) {
         Box(
             Modifier.matchParentSize()
                 .graphicsLayer { alpha = 0f }

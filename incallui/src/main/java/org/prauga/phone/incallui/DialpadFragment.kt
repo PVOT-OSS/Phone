@@ -151,9 +151,10 @@ fun InCallDialpad(
     showEndCallSpace: Boolean,
     onKey: (Int, Boolean) -> Unit,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val textColor = MaterialTheme.colorScheme.onSurface.toArgb()
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Column(
             modifier =
                 Modifier.fillMaxWidth()

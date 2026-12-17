@@ -214,7 +214,11 @@ fun AnswerControls(state: AnswerUiState, actions: AnswerActions, modifier: Modif
  * including TalkBack's.
  */
 @Composable
-private fun PickupControls(state: AnswerUiState, actions: AnswerActions, modifier: Modifier) {
+private fun PickupControls(
+    state: AnswerUiState,
+    actions: AnswerActions,
+    modifier: Modifier = Modifier,
+) {
     var done by remember { mutableStateOf(false) }
     val live = state.enabled && !done
     fun settle(action: () -> Boolean) {

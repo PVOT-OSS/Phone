@@ -119,6 +119,7 @@ fun RttChatScreen(
     messages: RttChatMessages,
     input: EditText,
     actions: RttChatActions,
+    modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
     val bubbles = messages.bubbles
@@ -140,7 +141,7 @@ fun RttChatScreen(
                 }
             }
         }
-    Column(Modifier.fillMaxSize().imePadding().navigationBarsPadding()) {
+    Column(modifier.fillMaxSize().imePadding().navigationBarsPadding()) {
         Header(state, actions)
         state.statusBanner?.let {
             Text(

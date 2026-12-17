@@ -193,7 +193,7 @@ class CallHistoryFragment : Fragment() {
                                 },
                                 // The main screen hides the nav bar and title while calls are
                                 // selected.
-                                onSelectionModeChanged = { enabled, exit ->
+                                onSelectionModeChange = { enabled, exit ->
                                     FragmentUtils.getParent(
                                             this@CallHistoryFragment,
                                             CallLogListener::class.java,

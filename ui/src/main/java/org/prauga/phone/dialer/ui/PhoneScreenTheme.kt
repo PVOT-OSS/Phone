@@ -49,8 +49,8 @@ import org.prauga.phone.dialer.ui.appearance.AppearanceSettings
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PhoneScreenTheme(
-    fillBackground: Boolean = true,
     modifier: Modifier = Modifier,
+    fillBackground: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val appearance by AppearanceSettings.rememberAppearance()

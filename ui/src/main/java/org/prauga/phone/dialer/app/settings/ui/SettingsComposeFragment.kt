@@ -128,12 +128,14 @@ fun SettingsTheme(fillBackground: Boolean = true, content: @Composable () -> Uni
 fun SettingsScaffold(
     title: String,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
     chrome: SettingsChrome = remember { SettingsChrome() },
     content: @Composable () -> Unit,
 ) {
     val navigationBar = WindowInsets.navigationBars.asPaddingValues()
     val direction = LocalLayoutDirection.current
     PhoneScaffold(
+        modifier = modifier,
         topBar = {
             PvotTopBar(
                 title = title,
@@ -141,7 +143,7 @@ fun SettingsScaffold(
                 onBack = onBack,
                 compact = chrome.compact,
             )
-        }
+        },
     ) { padding ->
         val contentPadding =
             PaddingValues(
@@ -160,7 +162,7 @@ fun SettingsScaffold(
  * starts under the top bar and tells the bar when it has scrolled.
  */
 @Composable
-fun SettingsList(content: LazyListScope.() -> Unit) {
+fun SettingsList(modifier: Modifier = Modifier, content: LazyListScope.() -> Unit) {
     val chrome = LocalSettingsChrome.current
     val direction = LocalLayoutDirection.current
     val bars = chrome?.contentPadding ?: WindowInsets.navigationBars.asPaddingValues()
@@ -172,7 +174,7 @@ fun SettingsList(content: LazyListScope.() -> Unit) {
         DisposableEffect(chrome) { onDispose { chrome.compact = false } }
     }
     PvotScreen(
-        modifier = Modifier.fillMaxSize().testTag(TestTags.SETTINGS_LIST),
+        modifier = modifier.fillMaxSize().testTag(TestTags.SETTINGS_LIST),
         state = state,
         contentPadding =
             PaddingValues(
@@ -218,7 +220,7 @@ fun SettingsGroup(
 private fun DividedColumn(
     dividers: Boolean,
     color: Color,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     // Where each line goes, worked out while placing and read when drawing, in the same frame.
@@ -275,11 +277,12 @@ object SettingsGroupDefaults {
 
 /** A group title over a [SettingsGroup], aligned with the rows' text. */
 @Composable
-fun SettingsSectionHeader(title: String) {
+fun SettingsSectionHeader(title: String, modifier: Modifier = Modifier) {
     PvotSectionHeader(
         title = title,
         modifier =
-            Modifier.fillMaxWidth()
+            modifier
+                .fillMaxWidth()
                 .padding(
                     start = SettingsGroupDefaults.CardPadding + SettingsGroupDefaults.RowPadding,
                     end = SettingsGroupDefaults.RowPadding,

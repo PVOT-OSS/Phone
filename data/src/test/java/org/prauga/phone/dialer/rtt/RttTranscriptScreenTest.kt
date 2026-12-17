@@ -60,9 +60,10 @@ class RttTranscriptScreenTest {
                     "Ada Lovelace",
                     PhotoInfo.newBuilder().setName("Ada Lovelace").build(),
                     conversation,
-                ) {
-                    back = true
-                }
+                    onBack = {
+                        back = true
+                    },
+                )
             }
         }
         compose.onNodeWithText("Hi, can you hear me?").assertExists()
@@ -84,7 +85,8 @@ class RttTranscriptScreenTest {
                     "Ada Lovelace",
                     PhotoInfo.newBuilder().setName("Ada Lovelace").build(),
                     conversation,
-                ) {}
+                    onBack = {},
+                )
             }
         }
         compose

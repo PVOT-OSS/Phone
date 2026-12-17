@@ -177,8 +177,9 @@ fun ConferenceManagerScreen(
     onSeparate: (String) -> Unit,
     onDisconnect: (String) -> Unit,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Column(Modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         PvotTopBar(title = stringResource(R.string.manageConferenceLabel), onBack = onBack)
         PvotScreen(
             modifier = Modifier.fillMaxSize().testTag(TestTags.CONFERENCE_LIST),

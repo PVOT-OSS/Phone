@@ -105,7 +105,7 @@ private fun CallStatsContent(onBack: () -> Unit) {
         )
     PhoneScaffold(topBar = { CallStatsTopBar(onBack = onBack) }) { padding ->
         // The list scrolls under the glass bar, so it frosts the rows as they pass.
-        CallStatsRoute(stats, Modifier.fillMaxSize(), padding.calculateTopPadding())
+        CallStatsRoute(stats, padding.calculateTopPadding(), Modifier.fillMaxSize())
     }
 }
 
@@ -224,7 +224,11 @@ private fun Modifier.bleedToDialogEdges(): Modifier = layout { measurable, const
 }
 
 @Composable
-private fun CallStatsRoute(viewModel: CallStatsListViewModel, modifier: Modifier, topPadding: Dp) {
+private fun CallStatsRoute(
+    viewModel: CallStatsListViewModel,
+    topPadding: Dp,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
     val filter by viewModel.filter.collectAsStateWithLifecycle()

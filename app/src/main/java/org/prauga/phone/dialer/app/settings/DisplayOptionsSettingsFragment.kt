@@ -70,7 +70,7 @@ internal fun DisplayOptionsList(prefs: SharedPreferences) {
                     entries = R.array.display_options_theme_entries,
                     values = R.array.display_options_theme_values,
                     icon = R.drawable.ic_sun_moon,
-                    onChanged = { DisplayOptions.applyTheme(context, it) },
+                    onChange = { DisplayOptions.applyTheme(context, it) },
                 )
                 val portraitKey = stringResource(R.string.display_options_force_portrait_key)
                 var portrait by remember { mutableStateOf(prefs.getBoolean(portraitKey, false)) }
@@ -119,7 +119,7 @@ internal fun StringChoiceRow(
     @ArrayRes entries: Int,
     @ArrayRes values: Int,
     @DrawableRes icon: Int? = null,
-    onChanged: (String) -> Unit = {},
+    onChange: (String) -> Unit = {},
 ) {
     val keyName = stringResource(key)
     val defaultValue = stringResource(default)
@@ -136,7 +136,7 @@ internal fun StringChoiceRow(
         onSelect = {
             selected = it
             prefs.edit { putString(keyName, it) }
-            onChanged(it)
+            onChange(it)
         },
         testTag = keyName,
         icon = icon,

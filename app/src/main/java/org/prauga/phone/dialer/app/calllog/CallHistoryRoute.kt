@@ -70,7 +70,7 @@ fun CallHistoryRoute(
     topPadding: Dp = 0.dp,
     bottomPadding: Dp? = null,
     voicemail: VoicemailParts? = null,
-    onSelectionModeChanged: (enabled: Boolean, exit: () -> Unit) -> Unit = { _, _ -> },
+    onSelectionModeChange: (enabled: Boolean, exit: () -> Unit) -> Unit = { _, _ -> },
     filter: CallLogFilter = CallLogFilter.ALL,
 ) {
     val context = LocalContext.current
@@ -85,7 +85,7 @@ fun CallHistoryRoute(
     }
     val currentOnShowDialpad by rememberUpdatedState(onShowDialpad)
     val currentOnMissedCallRead by rememberUpdatedState(onMissedCallRead)
-    val currentOnSelectionModeChanged by rememberUpdatedState(onSelectionModeChanged)
+    val currentOnSelectionModeChanged by rememberUpdatedState(onSelectionModeChange)
     val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
             if (it.values.firstOrNull() == true) viewModel.refresh()

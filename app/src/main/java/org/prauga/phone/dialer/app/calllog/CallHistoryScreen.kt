@@ -165,7 +165,7 @@ fun CallHistoryScreen(
                         groups = visible,
                         rows = loaded?.rows.orEmpty(),
                         actions = actions,
-                        onDeleted = onDeleted,
+                        onDelete = onDeleted,
                         header = header,
                         voicemailPlayback = voicemailPlayback,
                         selectable = selectable,
@@ -206,7 +206,7 @@ private fun HistoryList(
     groups: List<CallLogGroup>,
     rows: Map<Long, CallLogRowUi>,
     actions: CallHistoryActions,
-    onDeleted: (CallLogGroup) -> Unit,
+    onDelete: (CallLogGroup) -> Unit,
     header: (@Composable () -> Unit)?,
     voicemailPlayback: VoicemailPlaybackState?,
     selectable: Boolean,
@@ -273,7 +273,7 @@ private fun HistoryList(
                     expandedRowId = null
                     actions.closed(row)
                 }
-                onDeleted(group)
+                onDelete(group)
             },
             actions = actions,
             // The Delete button removes every call in the row, so it asks first.
@@ -344,7 +344,7 @@ private fun HistoryList(
                                     expandedRowId = null
                                     actions.closed(row)
                                 }
-                                onDeleted(group)
+                                onDelete(group)
                             }
                             if (voicemailPlayback != null && group.voicemailUri != null) {
                                 voicemailCard(row, expanded && !twoPane)
