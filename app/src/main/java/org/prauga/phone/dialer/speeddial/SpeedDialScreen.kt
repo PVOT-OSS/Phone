@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -82,6 +84,7 @@ import com.prauga.pvot.designsystem.motion.PvotMotion
 import com.prauga.pvot.designsystem.theme.PvotShapes
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import org.prauga.phone.dialer.R
+import org.prauga.phone.dialer.dialpadview.DialpadLayout
 import org.prauga.phone.dialer.location.GeoUtil
 import org.prauga.phone.dialer.phonenumberutil.PhoneNumberHelper
 import org.prauga.phone.dialer.speeddial.database.SpeedDialEntry.Channel
@@ -109,24 +112,34 @@ fun SpeedDialScreen(
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
 ) {
-    Column(modifier.fillMaxSize()) {
-        TabHeader(
-            title = stringResource(R.string.quick_dial_header),
-            onOpenMenu = actions::openAppMenu,
-        )
-        when (state) {
-            SpeedDialUiState.Loading -> Unit
-            SpeedDialUiState.NeedsPermission ->
-                PvotEmptyContent(
-                    message = stringResource(R.string.speed_dial_contacts_permission_description),
-                    modifier = Modifier.fillMaxWidth().padding(PvotSpacing.L),
-                    icon = { Icon(painterResource(R.drawable.ic_star), contentDescription = null) },
-                    actionLabel = stringResource(R.string.speed_dial_turn_on_contacts_permission),
-                    onAction = actions::turnOnPermission,
-                )
-            SpeedDialUiState.Empty ->
-                QuickDial(SpeedDialUiState.Loaded(emptyList(), emptyList()), actions, listState)
-            is SpeedDialUiState.Loaded -> QuickDial(state, actions, listState)
+    val besideKeys = DialpadLayout.keysBeside(LocalConfiguration.current)
+    Box(modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxHeight()
+                .fillMaxWidth(if (besideKeys) DialpadLayout.CONTENT_FRACTION else 1f)
+        ) {
+            TabHeader(
+                title = stringResource(R.string.quick_dial_header),
+                onOpenMenu = actions::openAppMenu,
+            )
+            when (state) {
+                SpeedDialUiState.Loading -> Unit
+                SpeedDialUiState.NeedsPermission ->
+                    PvotEmptyContent(
+                        message =
+                            stringResource(R.string.speed_dial_contacts_permission_description),
+                        modifier = Modifier.fillMaxWidth().padding(PvotSpacing.L),
+                        icon = {
+                            Icon(painterResource(R.drawable.ic_star), contentDescription = null)
+                        },
+                        actionLabel =
+                            stringResource(R.string.speed_dial_turn_on_contacts_permission),
+                        onAction = actions::turnOnPermission,
+                    )
+                SpeedDialUiState.Empty ->
+                    QuickDial(SpeedDialUiState.Loaded(emptyList(), emptyList()), actions, listState)
+                is SpeedDialUiState.Loaded -> QuickDial(state, actions, listState)
+            }
         }
     }
 }

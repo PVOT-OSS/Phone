@@ -44,6 +44,7 @@ import org.prauga.phone.dialer.app.settings.DialerSettingsActivity;
 import org.prauga.phone.dialer.callintent.CallInitiationType;
 import org.prauga.phone.dialer.common.LogUtil;
 import org.prauga.phone.dialer.dialpadview.DialpadFragment;
+import org.prauga.phone.dialer.dialpadview.DialpadLayout;
 import org.prauga.phone.dialer.dialpadview.DialpadFragment.DialpadListener;
 import org.prauga.phone.dialer.dialpadview.DialpadFragment.OnDialpadQueryChangedListener;
 import org.prauga.phone.dialer.helplines.HelplineActivity;
@@ -139,14 +140,16 @@ public class MainSearchController implements SearchBarListener {
 
   /**
    * Tells the search results how far the open keypad in [dialpadContainer] overlaps
-   * [searchContainer], so the dialpad's matches fit in the space above the keypad. Their background
-   * still fills the container, covering the quick dial under the keypad's transparent top edge.
+   * [searchContainer], so the dialpad's matches fit in the space above the keypad, or beside it in a
+   * landscape window. Their background still fills the container, covering the quick dial under the
+   * keypad's transparent parts.
    */
   private void insetSearchAboveKeypad(View searchContainer, View dialpadContainer) {
     if (searchFragment == null) {
       return;
     }
-    int inset = 0;
+    int bottomInset = 0;
+    int endInset = 0;
     View keypad =
         dialpadContainer instanceof ViewGroup && ((ViewGroup) dialpadContainer).getChildCount() > 0
             ? ((ViewGroup) dialpadContainer).getChildAt(0)
@@ -156,9 +159,16 @@ public class MainSearchController implements SearchBarListener {
       int[] dialpad = new int[2];
       searchContainer.getLocationInWindow(search);
       dialpadContainer.getLocationInWindow(dialpad);
-      inset = Math.max(0, search[1] + searchContainer.getHeight() - dialpad[1]);
+      if (DialpadLayout.keysBeside(activity.getResources().getConfiguration())) {
+        int keysStart =
+            dialpad[0] + Math.round(dialpadContainer.getWidth() * DialpadLayout.CONTENT_FRACTION);
+        endInset = Math.max(0, search[0] + searchContainer.getWidth() - keysStart);
+      } else {
+        bottomInset = Math.max(0, search[1] + searchContainer.getHeight() - dialpad[1]);
+      }
     }
-    searchFragment.setBottomInset(inset);
+    searchFragment.setBottomInset(bottomInset);
+    searchFragment.setEndInset(endInset);
   }
 
   /** Should be called if we're showing the dialpad because of a new ACTION_DIAL intent. */

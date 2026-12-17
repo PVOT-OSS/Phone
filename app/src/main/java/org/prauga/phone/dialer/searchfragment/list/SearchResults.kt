@@ -94,6 +94,9 @@ class SearchResults(private val context: Context) {
      */
     var bottomInset by mutableIntStateOf(0)
 
+    /** How far the keypad beside the results reaches in from the end, in pixels. */
+    var endInset by mutableIntStateOf(0)
+
     fun setContactsCursor(cursor: SearchCursor?) {
         if (manager.setContactsCursor(cursor)) {
             manager.setQuery(query.orEmpty())

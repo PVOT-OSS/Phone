@@ -106,6 +106,15 @@ class SpeedDialScreenTest {
     private fun show() = compose.setContent { PhoneScreenTheme { SpeedDialScreen(state, actions) } }
 
     @Test
+    @Config(qualifiers = "en-rUS-w891dp-h411dp-land-night-xxhdpi")
+    fun inLandscapeQuickDialKeepsToTheHalfBesideTheKeys() {
+        show()
+        val root = compose.onNodeWithTag(TestTags.SPEED_DIAL_GRID).fetchSemanticsNode()
+        val window = compose.onAllNodes(isRoot()).onFirst().fetchSemanticsNode()
+        assertThat(root.boundsInRoot.right).isAtMost(window.boundsInRoot.width / 2 + 1)
+    }
+
+    @Test
     fun tappingAFavoriteWithOneNumberCallsIt() {
         show()
         compose.onNodeWithTag(TestTags.speedDialFavorite(2)).performClick()

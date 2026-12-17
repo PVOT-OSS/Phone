@@ -92,6 +92,7 @@ fun SearchScreen(
     actions: SearchActions,
     modifier: Modifier = Modifier,
     bottomInset: Dp = 0.dp,
+    endInset: Dp = 0.dp,
 ) {
     val listState = rememberLazyListState()
     // New results, as when the permission is granted or the query changes, start from the first
@@ -112,7 +113,7 @@ fun SearchScreen(
                         actions.listTouched()
                     }
                 }
-                .padding(bottom = bottomInset)
+                .padding(bottom = bottomInset, end = endInset)
     ) {
         PvotScreen(
             modifier = Modifier.fillMaxSize().testTag(TestTags.SEARCH_LIST),
@@ -310,6 +311,7 @@ object SearchScreenHost {
                     results.needsPermission,
                     actions,
                     bottomInset = with(LocalDensity.current) { results.bottomInset.toDp() },
+                    endInset = with(LocalDensity.current) { results.endInset.toDp() },
                 )
             }
         }

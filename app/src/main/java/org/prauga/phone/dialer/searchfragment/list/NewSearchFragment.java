@@ -195,6 +195,13 @@ public final class NewSearchFragment extends Fragment
     }
   }
 
+  /** Ends the list {@code inset} pixels before the end, where the keypad sits beside it. */
+  public void setEndInset(int inset) {
+    if (adapter != null) {
+      adapter.setEndInset(inset);
+    }
+  }
+
   /**
    * On the dialpad the results show only once a digit is typed; until then the dialpad tab's quick
    * dial shows through, and takes the touches, from under the empty results.

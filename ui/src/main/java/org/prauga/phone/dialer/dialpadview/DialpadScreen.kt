@@ -5,7 +5,6 @@
 
 package org.prauga.phone.dialer.dialpadview
 
-import android.content.res.Configuration
 import android.telecom.PhoneAccountHandle
 import android.view.KeyEvent
 import android.view.ViewGroup
@@ -128,8 +127,9 @@ data class DialpadKeySpec(
 )
 
 /**
- * The dialpad: the number with its menu and delete buttons, then the twelve keys. In landscape the
- * number sits beside the keys, which share the height and leave out their letters.
+ * The dialpad: the number with its menu and delete buttons, then the twelve keys. In landscape it
+ * keeps to the end half ([DialpadLayout]), where the keys share the height and leave out their
+ * letters.
  */
 @Composable
 fun DialpadScreen(
@@ -141,26 +141,29 @@ fun DialpadScreen(
     val keys = rememberKeys()
     // Decided from the configuration, not from measuring: the digits field must be in the view
     // tree when the fragment restores its text, which content composed during layout misses.
-    val sideBySide = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val sideBySide = DialpadLayout.keysBeside(LocalConfiguration.current)
     val panel =
         modifier
             .fillMaxWidth()
             .padding(horizontal = PvotSpacing.L, vertical = PvotSpacing.M)
             .testTag(TestTags.DIALPAD)
     if (sideBySide) {
-        Row(panel.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(panel.fillMaxHeight()) {
+            Spacer(Modifier.weight(DialpadLayout.CONTENT_FRACTION))
+            Column(
+                Modifier.weight(1f - DialpadLayout.CONTENT_FRACTION).fillMaxHeight(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
                 NumberRow(state, digits, callbacks)
+                DialpadKeyGrid(
+                    onKey = callbacks::onKey,
+                    onKeyLongPress = callbacks::onKeyLongPress,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    keys = keys,
+                    compact = true,
+                    haptics = false,
+                )
             }
-            Spacer(Modifier.size(PvotSpacing.L))
-            DialpadKeyGrid(
-                onKey = callbacks::onKey,
-                onKeyLongPress = callbacks::onKeyLongPress,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-                keys = keys,
-                compact = true,
-                haptics = false,
-            )
         }
     } else {
         Column(panel, horizontalAlignment = Alignment.CenterHorizontally) {
