@@ -25,16 +25,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // PvotLib's releases.
         maven("https://pvot-oss.github.io/PvotLib/maven") {
             content { includeGroup("com.prauga.pvot") }
         }
     }
 }
-
-// Build PvotLib from source instead of its release: pass -Ppvot.localPath=../PvotLib
-// (or set it in ~/.gradle/gradle.properties) to work on both at once.
-providers.gradleProperty("pvot.localPath").orNull?.let { includeBuild(it) }
 
 rootProject.name = "Phone"
 
@@ -55,3 +50,5 @@ include(":voicemail")
 include(":calls")
 
 include(":incallui")
+
+if (file("PvotLib/settings.gradle.kts").exists()) includeBuild("PvotLib")
