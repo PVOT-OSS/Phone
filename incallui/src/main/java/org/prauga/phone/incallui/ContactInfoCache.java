@@ -906,7 +906,9 @@ public class ContactInfoCache implements OnImageLoadCompleteListener {
     String oldPhoneNumber = PhoneNumberUtils.stripSeparators(cacheEntry.originalPhoneNumber);
 
     if (!TextUtils.equals(oldPhoneNumber, newPhoneNumber)) {
-      Log.d(TAG, "phone number has changed: " + oldPhoneNumber + " -> " + newPhoneNumber);
+      Log.d(
+          TAG,
+          "phone number has changed: " + Log.pii(oldPhoneNumber) + " -> " + Log.pii(newPhoneNumber));
       return true;
     }
 

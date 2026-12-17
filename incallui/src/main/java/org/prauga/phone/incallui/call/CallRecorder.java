@@ -33,6 +33,7 @@ import android.widget.Toast;
 import org.prauga.phone.incallui.R;
 import org.prauga.phone.dialer.callrecord.CallRecording;
 import org.prauga.phone.dialer.callrecord.CallRecordingDataStore;
+import org.prauga.phone.dialer.common.LogUtil;
 import org.prauga.phone.dialer.callrecord.ICallRecorderService;
 import org.prauga.phone.dialer.callrecord.impl.CallRecorderService;
 import org.prauga.phone.dialer.location.GeoUtil;
@@ -146,7 +147,11 @@ public class CallRecorder implements CallList.Listener {
             .show();
       }
     } catch (RemoteException e) {
-      Log.w(TAG, "Failed to start recording " + phoneNumber + ", " + new Date(creationTime), e);
+      Log.w(
+          TAG,
+          "Failed to start recording " + LogUtil.sanitizePhoneNumber(phoneNumber)
+              + ", " + new Date(creationTime),
+          e);
     }
 
     return false;

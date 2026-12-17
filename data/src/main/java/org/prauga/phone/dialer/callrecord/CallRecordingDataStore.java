@@ -27,6 +27,8 @@ import android.provider.BaseColumns;
 import android.util.Log;
 import android.util.SparseArray;
 
+import org.prauga.phone.dialer.common.LogUtil;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -131,7 +133,8 @@ public class CallRecordingDataStore {
       }
       cursor.close();
     } catch (SQLiteException e) {
-      Log.w(TAG, "Failed to fetch recordings for number " + phoneNumber +
+      Log.w(TAG, "Failed to fetch recordings for number "
+          + LogUtil.sanitizePhoneNumber(phoneNumber) +
           ", date " + callCreationDate, e);
     }
 

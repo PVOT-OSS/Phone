@@ -93,7 +93,7 @@ public class CallerInfoAsyncQuery {
       final OnQueryCompleteListener listener,
       final Object cookie) {
     Log.d(LOG_TAG, "##### CallerInfoAsyncQuery startContactProviderQuery()... #####");
-    Log.d(LOG_TAG, "- number: " + info.phoneNumber);
+    Log.d(LOG_TAG, "- number: " + Log.pii(info.phoneNumber));
     Log.d(LOG_TAG, "- cookie: " + cookie);
 
     OnQueryCompleteListener contactsProviderQueryCompleteListener =
