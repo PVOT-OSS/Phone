@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:CallSubjectDialog.kt:@Composable internal fun CallSubjectContent</ID>
+    <ID>LongMethod:CallSubjectDialog.kt:CallSubjectDialog$override fun onCreate</ID>
+    <ID>LongMethod:SelectPhoneAccountDialogFragment.kt:SelectPhoneAccountDialogFragment$override fun onCreateDialog: Dialog</ID>
+    <ID>MagicNumber:ComposerPicture.kt:ComposerPicture$3</ID>
+    <ID>MagicNumber:ComposerPicture.kt:ComposerPicture$4</ID>
+    <ID>MagicNumber:ComposerPicture.kt:ComposerPicture$40</ID>
+    <ID>MagicNumber:ComposerPicture.kt:ComposerPicture$55</ID>
+    <ID>MagicNumber:ComposerPicture.kt:ComposerPicture$70</ID>
+    <ID>MagicNumber:ComposerPicture.kt:ComposerPicture$85</ID>
+    <ID>ReturnCount:CallComposerOptions.kt:CallComposerOptions$fun send: Boolean</ID>
+    <ID>UnstableCollections:CallSubjectDialog.kt:List&lt;String&gt;</ID>
+    <ID>UseLet:CallSubjectDialog.kt:CallSubjectDialog$if (contactUri == null) null else { modifier -&gt; // Tapping the photo opens the contact's quick card, as the badge it // replaces did. val view = LocalView.current ContactAvatar( name = nameOrNumber, photoUri = photoUri?.toString(), colorKey = contactUri, size = PvotDialogDefaults.IconCircleSize, modifier = modifier.clip(CircleShape).clickable( onClickLabel = getString( R.string.description_quick_contact_for, nameOrNumber, ) ) { QuickContact.showQuickContact( this, view, contactUri, null, Phone.CONTENT_ITEM_TYPE, ) }, ) }</ID>
+  </CurrentIssues>
+</SmellBaseline>

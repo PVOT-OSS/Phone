@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:WindowBackdrop.kt:@Composable fun WindowBackdrop</ID>
+    <ID>CompositionLocalAllowlist:SettingsComposeFragment.kt:/** The [SettingsChrome] of the scaffold a settings screen sits in, or null outside one. */ val LocalSettingsChrome = staticCompositionLocalOf&lt;SettingsChrome?&gt; { null }</ID>
+    <ID>CyclomaticComplexMethod:DialpadScreen.kt:@Composable private fun DialpadKey</ID>
+    <ID>LongMethod:DialpadScreen.kt:@Composable private fun DialpadKey</ID>
+    <ID>LongMethod:QuickContactAvatar.kt:@Composable fun QuickContactAvatar</ID>
+    <ID>MagicNumber:ContactAvatar.kt:ContactPhotoCache$200</ID>
+    <ID>MagicNumber:DialpadScreen.kt:3</ID>
+    <ID>MultipleEmitters:DialpadScreen.kt:@Composable private fun NumberRow</ID>
+    <ID>TooGenericExceptionCaught:ContactAvatar.kt:ContactPhotoCache$e: Exception</ID>
+    <ID>TooManyFunctions:TestTags.kt:TestTags</ID>
+    <ID>UnstableCollections:ChoiceRow.kt:List&lt;Choice&lt;T&gt;&gt;</ID>
+    <ID>UnstableCollections:DialpadScreen.kt:List&lt;DialpadKeySpec&gt;</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:RttTranscriptActivity.kt:0.75f</ID>
+    <ID>UnstableCollections:RttTranscriptActivity.kt:List&lt;RttTranscriptMessage&gt;</ID>
+  </CurrentIssues>
+</SmellBaseline>

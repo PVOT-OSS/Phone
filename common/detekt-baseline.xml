@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ReturnCount:FragmentUtils.kt:FragmentUtils$@JvmStatic @CheckResult(suggest = "#checkParent(Fragment, Class)}") fun &lt;T : Any&gt; getParent: T?</ID>
+    <ID>ReturnCount:LogUtil.kt:LogUtil$@JvmStatic fun sanitizeDialPadChar: Char</ID>
+    <ID>ReturnCount:LogUtil.kt:LogUtil$@JvmStatic fun sanitizePhoneNumber: String?</ID>
+    <ID>ReturnCount:LogUtil.kt:LogUtil$@JvmStatic fun sanitizePii: String</ID>
+    <ID>ReturnCount:PerAccountSharedPreferences.kt:PerAccountSharedPreferences$private fun &lt;T&gt; getValue: T</ID>
+    <ID>ReturnCount:Selection.kt:Selection.Companion$private fun parenthesized: String</ID>
+    <ID>ReturnCount:TelephonyManagerCompat.kt:TelephonyManagerCompat$@JvmStatic fun getTelephonyManagerForPhoneAccountHandle: TelephonyManager</ID>
+    <ID>TooManyFunctions:Assert.kt:Assert</ID>
+    <ID>TooManyFunctions:LogUtil.kt:LogUtil</ID>
+  </CurrentIssues>
+</SmellBaseline>

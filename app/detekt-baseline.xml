@@ -1,0 +1,100 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:CallLogRows.kt:CallLogRowResolver$canCall &amp;&amp; !isVoicemailNumber &amp;&amp; canBlockNumbers &amp;&amp; !callLogCache.isEmergencyNumber( PhoneNumberUtils.formatNumberToE164(group.number, group.countryIso) )</ID>
+    <ID>ComplexCondition:CallLogRows.kt:CallLogRowResolver$canCall &amp;&amp; group.callbackAction == CallbackAction.VOICE &amp;&amp; callLogCache.isVideoEnabled() &amp;&amp; (hasPlacedCarrierVideoCall(group, accountHandle) || canCarrierVideoCall(info))</ID>
+    <ID>ComplexCondition:CallLogRows.kt:CallLogRowResolver$group.callType == Calls.MISSED_TYPE &amp;&amp; canCall &amp;&amp; !isBlocked &amp;&amp; IncomingCallSettings.callbackReminders(context)</ID>
+    <ID>ComplexCondition:ContactsModel.kt:ContactsQuery$titles != null &amp;&amp; counts != null &amp;&amp; leftInSection == 0 &amp;&amp; indexSection &lt; counts.lastIndex</ID>
+    <ID>CyclomaticComplexMethod:CallDetailsScreen.kt:@Composable private fun Entry</ID>
+    <ID>CyclomaticComplexMethod:CallDetailsScreen.kt:@OptIn(ExperimentalComposeUiApi::class) @Composable internal fun CallDetailsScreen</ID>
+    <ID>CyclomaticComplexMethod:CallHistoryFragment.kt:CallHistoryFragment$override fun onCreateView: View</ID>
+    <ID>CyclomaticComplexMethod:CallHistoryScreen.kt:@Composable private fun HistoryList</ID>
+    <ID>CyclomaticComplexMethod:CallLogRows.kt:CallLogRowResolver$private fun actions: List&lt;RowAction&gt;</ID>
+    <ID>CyclomaticComplexMethod:ContactsModel.kt:ContactsQuery$fun map: List&lt;ContactSection&gt;</ID>
+    <ID>CyclomaticComplexMethod:VoicemailCard.kt:@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class) @Composable internal fun VoicemailCard</ID>
+    <ID>LongMethod:AppearanceSettingsFragment.kt:@Composable fun AppearanceSettingsList</ID>
+    <ID>LongMethod:CallDetailsScreen.kt:@Composable private fun Entry</ID>
+    <ID>LongMethod:CallDetailsScreen.kt:@Composable private fun Hero</ID>
+    <ID>LongMethod:CallDetailsScreen.kt:@OptIn(ExperimentalComposeUiApi::class) @Composable internal fun CallDetailsScreen</ID>
+    <ID>LongMethod:CallHistoryFragment.kt:CallHistoryFragment$override fun onCreateView: View</ID>
+    <ID>LongMethod:CallHistoryRoute.kt:@Composable fun CallHistoryRoute</ID>
+    <ID>LongMethod:CallHistoryScreen.kt:@Composable fun CallHistoryScreen</ID>
+    <ID>LongMethod:CallHistoryScreen.kt:@Composable private fun HistoryList</ID>
+    <ID>LongMethod:CallHistoryScreen.kt:@Composable private fun HistoryRow</ID>
+    <ID>LongMethod:CallLogActivity.kt:@Composable private fun CallStatsRoute</ID>
+    <ID>LongMethod:CallLogGroups.kt:CallLogGrouper$private fun read: CallLogGroup</ID>
+    <ID>LongMethod:CallLogRows.kt:CallLogRowResolver$fun resolve: CallLogRowUi</ID>
+    <ID>LongMethod:CallStatsDetailActivity.kt:@OptIn(ExperimentalComposeUiApi::class) @Composable internal fun CallStatsDetailScreen</ID>
+    <ID>LongMethod:CallStatsDetailActivity.kt:CallStatsDetailActivity$override fun onCreate</ID>
+    <ID>LongMethod:CallStatsListScreen.kt:@Composable fun CallStatsListScreen</ID>
+    <ID>LongMethod:CallStatsListScreen.kt:@Composable private fun StatsList</ID>
+    <ID>LongMethod:DialerSettingsActivity.kt:DialerSettingsActivity.Companion$fun settingsEntries: List&lt;Entry&gt;</ID>
+    <ID>LongMethod:HelplineActivity.kt:@OptIn(ExperimentalComposeUiApi::class) @Composable internal fun HelplinesScreen</ID>
+    <ID>LongMethod:IncomingCallSettingsFragment.kt:@Composable internal fun IncomingCallSettingsList</ID>
+    <ID>LongMethod:MainToolbar.kt:MainToolbar$@Composable private fun SearchField</ID>
+    <ID>LongMethod:SearchScreen.kt:@Composable private fun NumberRow</ID>
+    <ID>LongMethod:SoundSettingsFragment.kt:@Composable internal fun SoundSettingsList</ID>
+    <ID>LongMethod:SpeedDialScreen.kt:@Composable private fun FavoriteTile</ID>
+    <ID>LongMethod:SpeedDialScreen.kt:@Composable private fun NumberChooser</ID>
+    <ID>LongMethod:SpeedDialScreen.kt:@Composable private fun QuickDial</ID>
+    <ID>LongMethod:VoicemailCard.kt:@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class) @Composable internal fun VoicemailCard</ID>
+    <ID>LoopWithTooManyJumpStatements:CallLogSearch.kt:CallLogSearchCursorLoader$while</ID>
+    <ID>LoopWithTooManyJumpStatements:FavoriteDrag.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:PhoneCarAppService.kt:CarCallLists$while</ID>
+    <ID>MagicNumber:CallHistoryScreen.kt:0.6f</ID>
+    <ID>MagicNumber:CallHistoryScreen.kt:3</ID>
+    <ID>MagicNumber:CallLogActivity.kt:1.5f</ID>
+    <ID>MagicNumber:CallLogSearch.kt:CallLogSearchCursorLoader$3</ID>
+    <ID>MagicNumber:CallStatsList.kt:CallStatsFormat$30</ID>
+    <ID>MagicNumber:CallStatsList.kt:CallStatsFormat$3600L</ID>
+    <ID>MagicNumber:CallStatsList.kt:CallStatsFormat$60</ID>
+    <ID>MagicNumber:CallStatsList.kt:CallStatsFormat$60L</ID>
+    <ID>MagicNumber:CallStatsListScreen.kt:100f</ID>
+    <ID>MagicNumber:CallStatsSummary.kt:CallStatsSummary$100f</ID>
+    <ID>MagicNumber:CallbackReminders.kt:ReminderDelay$15</ID>
+    <ID>MagicNumber:SpeedDialScreen.kt:0.5f</ID>
+    <ID>MagicNumber:VoicemailPlaybackState.kt:60</ID>
+    <ID>MultipleEmitters:CallDetailsScreen.kt:@Composable private fun Entry</ID>
+    <ID>ReturnCount:AccountSelectionActivity.kt:AccountSelectionActivity.Companion$@JvmStatic fun createIntent: Intent?</ID>
+    <ID>ReturnCount:CallLogRows.kt:CallLogRowResolver$private fun actions: List&lt;RowAction&gt;</ID>
+    <ID>ReturnCount:CallLogRows.kt:CallLogRowResolver$private fun hasPlacedCarrierVideoCall: Boolean</ID>
+    <ID>ReturnCount:CallLogRows.kt:CallLogRowResolver$private fun numberType: String</ID>
+    <ID>ReturnCount:DialerSettingsActivity.kt:DialerSettingsActivity.Companion$private fun voicemailEntry: Entry?</ID>
+    <ID>ReturnCount:FavoriteDrag.kt:FavoriteDragState$fun drag</ID>
+    <ID>ReturnCount:OldCallDetailsActivity.kt:OldCallDetailsActivity$private fun loadSimForCalls</ID>
+    <ID>ReturnCount:OtherAppsCalls.kt:OtherAppsCalls$private fun lookUp: String?</ID>
+    <ID>ReturnCount:SearchResults.kt:internal fun CharSequence?.toAnnotated: AnnotatedString</ID>
+    <ID>ReturnCount:VoicemailStatusMonitor.kt:VoicemailStatusMonitor$private fun listenForServiceChanges</ID>
+    <ID>TooGenericExceptionCaught:CallDetailsViewModel.kt:CallDetailsViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CallHistoryViewModel.kt:CallHistoryViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DialerSettingsActivity.kt:DialerSettingsActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpeedDialViewModel.kt:SpeedDialViewModel$e: Exception</ID>
+    <ID>TooManyFunctions:CallDetailsActions.kt:CallDetailsActions</ID>
+    <ID>TooManyFunctions:CallHistoryActions.kt:CallHistoryActions</ID>
+    <ID>TooManyFunctions:CallHistoryRoute.kt:CallHistoryIntents : CallHistoryActions</ID>
+    <ID>TooManyFunctions:CallHistoryScreen.kt:org.prauga.phone.dialer.app.calllog.CallHistoryScreen.kt</ID>
+    <ID>TooManyFunctions:CallHistoryViewModel.kt:CallHistoryViewModel : AndroidViewModel</ID>
+    <ID>TooManyFunctions:CallLogSearch.kt:CallLogSearchCursor : AbstractCursorSearchCursor</ID>
+    <ID>TooManyFunctions:MainToolbar.kt:MainToolbar : AbstractComposeView</ID>
+    <ID>TooManyFunctions:OldCallDetailsActivity.kt:OldCallDetailsActivity$&lt;no name provided&gt; : CallDetailsActions</ID>
+    <ID>TooManyFunctions:SearchResults.kt:SearchResults</ID>
+    <ID>TooManyFunctions:SpeedDialScreen.kt:org.prauga.phone.dialer.speeddial.SpeedDialScreen.kt</ID>
+    <ID>TooManyFunctions:VoicemailPlaybackState.kt:VoicemailPlaybackState : PlaybackView</ID>
+    <ID>UnstableCollections:AccountSelectionActivity.kt:List&lt;CallingAccount&gt;</ID>
+    <ID>UnstableCollections:CallHistoryFragment.kt:List&lt;CallLogFilter&gt;</ID>
+    <ID>UnstableCollections:CallHistoryScreen.kt:List&lt;CallLogGroup&gt;</ID>
+    <ID>UnstableCollections:CallHistoryScreen.kt:Map&lt;Long, CallLogRowUi&gt;</ID>
+    <ID>UnstableCollections:CallStatsDetailActivity.kt:List&lt;Pair&lt;StatLine, String&gt;&gt;</ID>
+    <ID>UnstableCollections:CallStatsDetailActivity.kt:List&lt;StatShare&gt;</ID>
+    <ID>UnstableCollections:ContactsScreen.kt:List&lt;ContactSection&gt;</ID>
+    <ID>UnstableCollections:DialerSettingsActivity.kt:List&lt;DialerSettingsActivity.Entry&gt;</ID>
+    <ID>UnstableCollections:FavoritesWidget.kt:FavoritesWidget$List&lt;FavoriteTile&gt;</ID>
+    <ID>UnstableCollections:HelplineActivity.kt:List&lt;HelplineItem&gt;</ID>
+    <ID>UnstableCollections:IncomingCallSettingsFragment.kt:List&lt;Choice&lt;String&gt;&gt;</ID>
+    <ID>UnstableCollections:PhoneAccountSelectionFragment.kt:List&lt;PhoneAccountSelectionFragment.SimAccount&gt;</ID>
+    <ID>UnstableCollections:SearchScreen.kt:List&lt;SearchRow&gt;</ID>
+    <ID>ViewModelForwarding:CallHistoryRoute.kt:CallHistoryIntents( context = context, viewModel = viewModel, requestPermissions = permissionLauncher::launch, showDialpad = { currentOnShowDialpad() }, missedCallRead = { currentOnMissedCallRead() }, selectionModeChanged = { enabled, exit -&gt; currentOnSelectionModeChanged(enabled, exit) }, voicemail = voicemail, )</ID>
+    <ID>ViewModelInjection:CallLogActivity.kt:val stats: CallStatsListViewModel = viewModel( factory = viewModelFactory { initializer { CallStatsListViewModel(application) } } )</ID>
+  </CurrentIssues>
+</SmellBaseline>

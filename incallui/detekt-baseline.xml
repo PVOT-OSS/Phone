@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:FlipToSilence.kt:FlipDetector$sawFaceUp &amp;&amp; heldStill &amp;&amp; faceDownSince &gt;= 0 &amp;&amp; timeMillis - faceDownSince &gt; HOLD_MILLIS</ID>
+    <ID>CyclomaticComplexMethod:AnswerControls.kt:@Composable private fun SwipeToAnswer</ID>
+    <ID>CyclomaticComplexMethod:CallStatus.kt:CallStatus.Companion$@JvmStatic fun of: CallStatus</ID>
+    <ID>CyclomaticComplexMethod:ContactGrid.kt:@Composable private fun BottomLine</ID>
+    <ID>CyclomaticComplexMethod:FlipToSilence.kt:FlipDetector$fun onReading: Boolean</ID>
+    <ID>CyclomaticComplexMethod:InCallButtonGrid.kt:@DrawableRes internal fun pvotIconFor: Int</ID>
+    <ID>LongMethod:AnswerControls.kt:@Composable private fun PickupControls</ID>
+    <ID>LongMethod:AnswerControls.kt:@Composable private fun SwipeToAnswer</ID>
+    <ID>LongMethod:AnswerFragment.kt:AnswerFragment$override fun onCreateView: View</ID>
+    <ID>LongMethod:ConferenceManagerScreen.kt:@Composable private fun ParticipantRow</ID>
+    <ID>LongMethod:ContactGrid.kt:@Composable private fun BottomLine</ID>
+    <ID>LongMethod:InCallButtonGrid.kt:@Composable fun InCallControls</ID>
+    <ID>LongMethod:InCallFragment.kt:InCallScreenHost$fun createView: View</ID>
+    <ID>LongMethod:OnHoldBanner.kt:@Composable fun OnHoldBanner</ID>
+    <ID>LongMethod:RttChatScreen.kt:@Composable fun RttChatScreen</ID>
+    <ID>LongMethod:RttChatScreen.kt:@Composable private fun OverflowMenu</ID>
+    <ID>MagicNumber:AnswerFragment.kt:AnswerFragment$.0001f</ID>
+    <ID>MagicNumber:EmergencyLocationFragment.kt:EmergencyLocationFragment.Companion$100</ID>
+    <ID>MagicNumber:MuteSound.kt:MuteSound$660.0</ID>
+    <ID>MagicNumber:MuteSound.kt:MuteSound$880.0</ID>
+    <ID>MagicNumber:OpenLocationCode.kt:OpenLocationCode$180</ID>
+    <ID>MagicNumber:OpenLocationCode.kt:OpenLocationCode$3</ID>
+    <ID>MagicNumber:OpenLocationCode.kt:OpenLocationCode$360</ID>
+    <ID>MagicNumber:RttChatScreen.kt:0.75f</ID>
+    <ID>MagicNumber:RttChatScreen.kt:RttChatHost$16f</ID>
+    <ID>ModifierNotUsedAtRoot:InCallButtonGrid.kt:modifier = modifier</ID>
+    <ID>ReturnCount:CallerAnnouncer.kt:CallerAnnouncer$private fun shouldAnnounce: Boolean</ID>
+    <ID>ReturnCount:EmergencySatellite.kt:EmergencySatellite$@JvmStatic fun showPending</ID>
+    <ID>ReturnCount:FlipToSilence.kt:FlipDetector$fun onReading: Boolean</ID>
+    <ID>ReturnCount:FlipToSilence.kt:FlipToSilence$fun onRinging</ID>
+    <ID>ReturnCount:NumberPromptDialogFragment.kt:PhoneNumberTransformation$override fun filter: TransformedText</ID>
+    <ID>ReturnCount:VideoChargesAlertDialogFragment.kt:VideoChargesAlertDialogFragment.Companion$@JvmStatic fun shouldShow: Boolean</ID>
+    <ID>TooManyFunctions:AnswerFragment.kt:AnswerFragment : FragmentAnswerScreenInCallScreenSmsSheetHolderCreateCustomSmsHolderAnswerActions</ID>
+    <ID>TooManyFunctions:CheckableLabeledButton.kt:CheckableLabeledButton</ID>
+    <ID>TooManyFunctions:InCallFragment.kt:InCallFragment : FragmentInCallScreenInCallButtonUiAudioRouteSelectorPresenter</ID>
+    <ID>TooManyFunctions:RttChatScreen.kt:RttChatActions</ID>
+    <ID>UnstableCollections:AudioRouteSelectorDialogFragment.kt:List&lt;AudioRoute&gt;</ID>
+    <ID>UnstableCollections:ConferenceManagerScreen.kt:List&lt;ConferenceParticipant&gt;</ID>
+    <ID>UnstableCollections:SmsBottomSheetFragment.kt:List&lt;CharSequence&gt;?</ID>
+  </CurrentIssues>
+</SmellBaseline>
