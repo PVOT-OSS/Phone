@@ -41,6 +41,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.withContext
@@ -208,6 +209,7 @@ class FavoritesWidget : GlanceAppWidget() {
         suspend fun update(context: Context) {
             runCatching { FavoritesWidget().updateAll(context) }
                 .onFailure {
+                    if (it is CancellationException) throw it
                     LogUtil.e("FavoritesWidget.update", "could not update the widget", it)
                 }
         }
