@@ -21,13 +21,14 @@
 
   <style name="TosLinkStyle">
     <item name="android:textColor">?android:attr/colorPrimary</item>
-    <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
+    <item name="android:fontFamily">@font/google_sans</item>
+    <item name="android:textFontWeight">500</item>
   </style>
 
   <style name="TosDetailsTextStyle">
     <item name="android:textSize">12sp</item>
     <item name="android:textColor">?android:attr/textColorSecondary</item>
-    <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+    <item name="android:fontFamily">@font/google_sans</item>
     <item name="android:lineSpacingExtra">12sp</item>
   </style>
 </resources>

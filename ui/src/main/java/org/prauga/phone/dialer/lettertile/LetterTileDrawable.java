@@ -103,6 +103,7 @@ public class LetterTileDrawable extends Drawable {
   private final int defaultColor;
   private final int tileFontColor;
   private final float letterToTileRatio;
+  private final Typeface typeface;
   @NonNull private final Drawable defaultPersonAvatar;
   @NonNull private final Drawable defaultBusinessAvatar;
   @NonNull private final Drawable defaultVoicemailAvatar;
@@ -131,7 +132,8 @@ public class LetterTileDrawable extends Drawable {
     defaultSpamAvatar = res.getDrawable(R.drawable.quantum_ic_report_vd_theme_24, null);
     defaultConferenceAvatar = res.getDrawable(R.drawable.quantum_ic_group_vd_theme_24, null);
 
-    paint.setTypeface(Typeface.create("@*android:string/config_headlineFontFamilyMedium", Typeface.NORMAL));
+    typeface = res.getFont(R.font.google_sans);
+    paint.setTypeface(typeface);
     paint.setTextAlign(Align.CENTER);
     paint.setAntiAlias(true);
     paint.setFilterBitmap(true);
@@ -215,7 +217,7 @@ public class LetterTileDrawable extends Drawable {
       // Scale text by canvas bounds and user selected scaling factor
       paint.setTextSize(scale * letterToTileRatio * minDimension);
       paint.getTextBounds(firstChar, 0, 1, rect);
-      paint.setTypeface(Typeface.create("@*android:string/config_bodyFontFamily", Typeface.NORMAL));
+      paint.setTypeface(typeface);
       paint.setColor(tileFontColor);
 
       // Draw the letter in the canvas, vertically shifted up or down by the user-defined

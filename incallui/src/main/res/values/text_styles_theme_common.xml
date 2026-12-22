@@ -19,6 +19,6 @@
   <style name="Dialer.TextAppearance.Secondary2" parent="TextAppearance.AppCompat">
     <item name="android:textColor">?android:attr/textColorSecondary</item>
     <item name="android:textSize">12sp</item>
-    <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+    <item name="android:fontFamily">@font/google_sans</item>
   </style>
 </resources>
