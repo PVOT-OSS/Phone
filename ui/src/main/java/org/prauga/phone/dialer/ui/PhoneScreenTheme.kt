@@ -89,6 +89,7 @@ fun PhoneTheme(content: @Composable () -> Unit) {
         darkTheme = dark,
         dynamicColor = appearance.dynamicColor,
         colorScheme = scheme,
+        typography = PhoneTypography,
         content = content,
     )
 }
